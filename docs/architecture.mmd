@@ -1,0 +1,34 @@
+flowchart TB
+    user([Користувач: студент / дослідник IR])
+    arxiv[(arXiv API<br/>cs.IR, 2025, CC0 1.0)]
+
+    subgraph online ["Онлайн: відповідь на запит (ЛР 3–4)"]
+        cli["Інтерфейс користувача (CLI)"]
+        retriever["Ретривер<br/>щільний + BM25, злиття RRF (k = 60)"]
+        gen["Модель генерації<br/>Ollama, qwen2.5:3b"]
+        validator["Валідатор виходу<br/>цитовані id серед знайдених чанків"]
+    end
+
+    subgraph offline ["Офлайн: індексування (ЛР 2–3)"]
+        ingest["Пайплайн прийому даних<br/>завантаження, очищення, чанкування"]
+        chunks[("chunks.jsonl<br/>chunk_id, doc_id, position, text")]
+        embed["Сервіс ембедингів<br/>bge-small-en-v1.5 (384)"]
+        index[("Векторний індекс<br/>Chroma (cosine) + метадані")]
+        bm25[("BM25-індекс<br/>rank_bm25")]
+    end
+
+    arxiv -->|Atom XML| ingest
+    ingest -->|"Document, Chunk"| chunks
+    chunks -->|тексти чанків| embed
+    embed -->|"вектори + метадані"| index
+    chunks -->|токени| bm25
+
+    user -->|запитання| cli
+    cli -->|запит| retriever
+    retriever -.->|"вектор запиту → top-k"| index
+    retriever -.->|top-k BM25| bm25
+    retriever -->|top-k RetrievedChunk| gen
+    gen -->|текст з цитатами| validator
+    validator -.->|1 повторна спроба| gen
+    validator -->|"Answer: текст, cited_chunk_ids, status"| cli
+    cli -->|відповідь з джерелами| user

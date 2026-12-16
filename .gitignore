@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Data and index are rebuilt by the pipeline (labs 2-3); large files are not committed
+data/*
+!data/.gitkeep
+
+# Secrets - never commit API keys
+.env
+*.key
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

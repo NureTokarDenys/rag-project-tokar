@@ -1,0 +1,12 @@
+raw entries:        4132
+duplicates:         0
+with HTML tags:     0
+with HTML entities: 0
+not NFC:            0
+LaTeX formatting:   164
+extra whitespace:   269
+shorter than 100:   0
+documents kept:     4132 -> data/processed/documents.jsonl
+chunks:             5748 -> data/processed/chunks.jsonl
+documents split:    1616
+words per chunk:    mean 143.5, min 25, max 200

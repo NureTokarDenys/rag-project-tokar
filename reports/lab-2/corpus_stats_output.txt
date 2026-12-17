@@ -1,0 +1,77 @@
+== size
+raw:     4132 entries, 5,863,284 characters
+cleaned: 4132 documents, 5,857,780 characters, 776,375 words
+words per document: mean 187.9, median 187.0, min 25, max 314
+chunks: 5748, words per chunk: mean 143.5, median 163.0, min 25, max 200
+chunks per document: {1: 2516, 2: 1616}
+second chunks: mean 61.4 words, 613 shorter than 50
+tokens per chunk (BAAI/bge-small-en-v1.5): mean 209.3, median 238.0, max 424, over 512: 0
+tokens per full chunk (1649 chunks): mean 285.5, min 217, max 418
+
+== primary category (top 5): [('cs.IR', 2626), ('cs.CL', 635), ('cs.LG', 192), ('cs.AI', 147), ('cs.CV', 137)]
+== documents per month: {'2025-01': 282, '2025-02': 334, '2025-03': 294, '2025-04': 354, '2025-05': 429, '2025-06': 338, '2025-07': 351, '2025-08': 463, '2025-09': 339, '2025-10': 384, '2025-11': 313, '2025-12': 251}
+== documents with LaTeX ($ or \): 386
+
+== top-20 words (without stopwords)
+ 1. models          4804
+ 2. retrieval       4594
+ 3. recommendation  3512
+ 4. data            3278
+ 5. model           3139
+ 6. user            3025
+ 7. systems         3023
+ 8. language        2887
+ 9. information     2829
+10. performance     2617
+11. framework       2535
+12. llms            2534
+13. large           2330
+14. knowledge       2279
+15. methods         2121
+16. generation      2082
+17. search          2081
+18. learning        1955
+19. across          1765
+20. datasets        1762
+
+== random sample of 10 documents (seed 2)
+
+[2502.12799] Towards Text-Image Interleaved Retrieval
+   2025-02-18, cs.CL, cs.CV, cs.IR, 1252 chars
+   Current multimodal information retrieval studies mainly focus on single-image inputs, which limits real-world applications involving multiple images and text-image interleaved content. In this work, we introduce the text-image interleaved retrieval (TIIR) task, where the query and document are inter...
+
+[2504.07105] The Feedback Loop Between Recommendation Systems and Reactive Users
+   2025-03-14, cs.IR, cs.GT, 1177 chars
+   Recommendation systems underlie a variety of online platforms. These recommendation systems and their users form a feedback loop, wherein the former aims to maximize user engagement through personalization and the promotion of popular content, while the recommendations shape users' opinions or behav...
+
+[2503.07664] Antibiotic Resistance Microbiology Dataset (ARMD): A Resource for Antimicrobial Resistance from EHRs
+   2025-03-08, q-bio.QM, cs.IR, cs.LG, stat.AP, 912 chars
+   The Antibiotic Resistance Microbiology Dataset (ARMD) is a de-identified resource derived from electronic health records (EHR) that facilitates research in antimicrobial resistance (AMR). ARMD encompasses big data from adult patients collected from over 15 years at two academic-affiliated hospitals,...
+
+[2509.09459] Boosting Data Utilization for Multilingual Dense Retrieval
+   2025-09-11, cs.IR, 863 chars
+   Multilingual dense retrieval aims to retrieve relevant documents across different languages based on a unified retriever model. The challenge lies in aligning representations of different languages in a shared vector space. The common practice is to fine-tune the dense retriever via contrastive lear...
+
+[2505.09033] Item Level Exploration Traffic Allocation in Large-scale Recommendation Systems
+   2025-05-14, cs.IR, 862 chars
+   This paper contributes to addressing the item cold start problem in large-scale recommender systems, focusing on how to efficiently gain initial visibility for newly ingested content. We propose an exploration system designed to efficiently allocate impressions to these fresh items. Our approach lev...
+
+[2508.06600] BrowseComp-Plus: A More Fair and Transparent Evaluation Benchmark of Deep-Research Agent
+   2025-08-08, cs.CL, cs.IR, 1698 chars
+   Deep-Research agents, which integrate large language models (LLMs) with search tools, have shown success in improving the effectiveness of handling complex queries that require iterative search planning and reasoning over search results. Evaluations on current benchmarks like BrowseComp relies on bl...
+
+[2507.03047] Enhancing Temporal Sensitivity of Large Language Model for Recommendation with Counterfactual Tuning
+   2025-07-03, cs.CL, cs.AI, cs.IR, 1455 chars
+   Recent advances have applied large language models (LLMs) to sequential recommendation, leveraging their pre-training knowledge and reasoning capabilities to provide more personalized user experiences. However, existing LLM-based methods fail to sufficiently leverage the rich temporal information in...
+
+[2506.03699] Scaling Transformers for Discriminative Recommendation via Generative Pretraining
+   2025-06-04, cs.IR, 1737 chars
+   Discriminative recommendation tasks, such as CTR (click-through rate) and CVR (conversion rate) prediction, play critical roles in the ranking stage of large-scale industrial recommender systems. However, training a discriminative model encounters a significant overfitting issue induced by data spar...
+
+[2502.00752] Zero-Shot Warning Generation for Misinformative Multimodal Content
+   2025-02-02, cs.AI, cs.CL, cs.IR, 934 chars
+   The widespread prevalence of misinformation poses significant societal concerns. Out-of-context misinformation, where authentic images are paired with false text, is particularly deceptive and easily misleads audiences. Most existing detection methods primarily evaluate image-text consistency but of...
+
+[2505.02560] Evaluating Contrastive Feedback for Effective User Simulations
+   2025-05-05, cs.IR, 1402 chars
+   The use of Large Language Models (LLMs) for simulating user behavior in the domain of Interactive Information Retrieval has recently gained significant popularity. However, their application and capabilities remain highly debated and understudied. This study explores whether the underlying principle...

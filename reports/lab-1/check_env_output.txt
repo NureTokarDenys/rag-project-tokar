@@ -1,0 +1,30 @@
+
+== 1. config
+   project: Research Assistant, python 3.13.14
+   OK   (0.0 s) config\settings.toml
+
+== 2. corpus: arXiv API
+   query: cat:cs.IR AND submittedDate:[202501010000 TO 202512312359]
+   documents: 4132 (expected about 4132)
+   example title: On Bob Dylan: A Computational Perspective
+   OK   (0.4 s) corpus size within 500-10000
+
+== 3. embeddings: sentence-transformers
+   model: BAAI/bge-small-en-v1.5, dimension: 384, max tokens: 512
+   cos(toy-2, query) = 0.727
+   cos(toy-1, query) = 0.537
+   cos(toy-3, query) = 0.318
+   OK   (13.0 s) best passage: toy-2
+
+== 4. vector store: Chroma
+   chromadb 1.5.9, vectors stored: 3, distance: cosine
+   hit toy-2: distance 0.273
+   hit toy-1: distance 0.463
+   OK   (1.4 s) nearest: toy-2
+
+== 5. generation: Ollama
+   model: qwen2.5:3b
+   answer: Dense retrievers cope with paraphrased questions better than lexical methods. [1]
+   OK   (12.8 s) answer cites [1]
+
+5/5 checks passed

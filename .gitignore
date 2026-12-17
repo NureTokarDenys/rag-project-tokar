@@ -3,9 +3,10 @@
 __pycache__/
 *.pyc
 
-# Data and index are rebuilt by the pipeline (labs 2-3); large files are not committed
+# Raw download and the index are rebuilt by the pipeline; the processed corpus (a few MB) is committed
 data/*
 !data/.gitkeep
+!data/processed/
 
 # Secrets - never commit API keys
 .env

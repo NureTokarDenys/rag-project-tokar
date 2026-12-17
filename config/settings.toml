@@ -10,14 +10,15 @@ language = "en"                      # corpus and query language
 source = "arXiv API (export.arxiv.org/api/query)"
 query = "cat:cs.IR AND submittedDate:[202501010000 TO 202512312359]"
 license = "CC0 1.0 (arXiv descriptive metadata: title, abstract, authors, identifiers, categories)"
-expected_documents = 4132            # arXiv API totalResults on 2026-12-16 (exact count fixed in lab 2)
+expected_documents = 4132            # arXiv API totalResults on 2026-12-16
 page_size = 1000                     # arXiv API: at most one request every 3 seconds
 request_delay_seconds = 3
-min_document_chars = 100             # (lab 2) documents shorter than this are dropped
+min_document_chars = 100             # documents with a shorter abstract are dropped
 raw_path = "data/raw/arxiv_cs_ir_2025.jsonl"
+documents_path = "data/processed/documents.jsonl"
 chunks_path = "data/processed/chunks.jsonl"
 
-[chunking]                           # (lab 2) title + abstract: mean 187 words, max 291 (sample of 200)
+[chunking]                           # title + abstract: mean 187 words, max 291 (sample of 200)
 chunk_words = 200
 overlap_words = 30                   # 15 %
 

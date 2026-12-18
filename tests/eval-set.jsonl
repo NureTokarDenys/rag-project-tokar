@@ -1,0 +1,22 @@
+{"id": "q01", "query": "Can an LLM such as GPT-4o replace human assessors when judging whether cited documents support a RAG answer?", "chunk_id": "2504.15205#0"}
+{"id": "q02", "query": "LLM reranker that is given the BM25 score of every candidate document in the prompt", "chunk_id": "2506.14086#0"}
+{"id": "q03", "query": "What score does the BM25-aware LLM reranker reach on BRIGHT and R2MED with DeepSeek-R1?", "chunk_id": "2506.14086#1"}
+{"id": "q04", "query": "Do gains of hypothetical-document query expansion come from the LLM already knowing the answer in fact-checking benchmarks?", "chunk_id": "2504.14175#0"}
+{"id": "q05", "query": "When does query expansion with a language model hurt retrieval, for example for ambiguous queries or topics the model does not know?", "chunk_id": "2505.12694#0"}
+{"id": "q06", "query": "How to make XTR-style multi-vector retrieval faster than the PLAID engine?", "chunk_id": "2501.17788#0"}
+{"id": "q07", "query": "Splitting source code into chunks along syntax tree nodes for code RAG", "chunk_id": "2506.15655#0"}
+{"id": "q08", "query": "A model that removes irrelevant sentences from retrieved passages before generation and also reranks them", "chunk_id": "2501.16214#0"}
+{"id": "q09", "query": "Why can grounded AI answers with citations to patients' health questions still be misleading?", "chunk_id": "2502.14898#0"}
+{"id": "q10", "query": "Loss function that penalizes recommending popular items in LightGCN-style graph recommenders", "chunk_id": "2507.19067#0"}
+{"id": "q11", "query": "Memory layer for AI agents built on a time-aware knowledge graph, compared with MemGPT", "chunk_id": "2501.13956#0"}
+{"id": "q12", "query": "Do embedding models miss relevant information that appears at the end of a passage?", "chunk_id": "2505.13950#0"}
+{"id": "q13", "query": "Does machine unlearning work for next-basket recommendation and how long does a deletion request take?", "chunk_id": "2508.17076#1"}
+{"id": "q14", "query": "Generating personalized playlists from a text prompt at a music streaming service", "chunk_id": "2501.05894#0"}
+{"id": "q15", "query": "Does fusing several query performance prediction methods give better estimates, including neural post-retrieval predictors?", "chunk_id": "2503.24251#0"}
+{"id": "q16", "query": "How should click models be designed for interfaces with several horizontal carousels instead of one result list?", "chunk_id": "2506.18548#0"}
+{"id": "q17", "query": "Finding the files of a repository relevant to a bug report using commit messages and CodeBERT reranking", "chunk_id": "2502.07067#0"}
+{"id": "q18", "query": "LLM agents simulate recommendation dialogs grounded in real user reviews and interaction histories to build a dataset", "chunk_id": "2506.17285#0"}
+{"id": "q19", "query": "How much does jointly encoding user history and dialog context improve Hit@1 on Yelp conversations?", "chunk_id": "2506.17285#1"}
+{"id": "q20", "query": "Does combining BM25 and dense retrieval with reciprocal rank fusion reduce LLM hallucinations?", "chunk_id": "2504.05324#0"}
+{"id": "q21", "query": "Benchmark of approximate nearest neighbor indexes on modern embedding datasets with out-of-distribution queries", "chunk_id": "2505.17810#0"}
+{"id": "q22", "query": "Improving citation quality of RAG answers by verifying claims with an NLI model", "chunk_id": "2510.11394#0"}

@@ -4,25 +4,12 @@
     python src/build_corpus.py --download  downloads the corpus again
 """
 import argparse
-import json
 from dataclasses import asdict
 from datetime import date
 from statistics import mean
 
-from common import config
+from common import config, jsonl
 from ingest import arxiv, chunking, clean
-
-
-def read_jsonl(path):
-    with open(path, encoding="utf-8") as f:
-        return [json.loads(line) for line in f]
-
-
-def write_jsonl(path, rows):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
 
 def main():
@@ -37,14 +24,14 @@ def main():
     if args.download or not raw_path.exists():
         print(f"downloading: {c['query']}")
         entries, total = arxiv.download(c["query"], c["page_size"], c["request_delay_seconds"])
-        write_jsonl(raw_path, entries)
+        jsonl.write(raw_path, entries)
         print(f"saved {len(entries)} entries (totalResults {total}, {date.today()}) to {c['raw_path']}")
-    entries = read_jsonl(raw_path)
+    entries = jsonl.read(raw_path)
 
     docs, stats = clean.clean_corpus(entries, c["min_document_chars"])
     chunks = [x for d in docs for x in chunking.chunk_document(d, ch["chunk_words"], ch["overlap_words"])]
-    write_jsonl(config.project_path(c["documents_path"]), [asdict(d) for d in docs])
-    write_jsonl(config.project_path(c["chunks_path"]), [asdict(x) for x in chunks])
+    jsonl.write(config.project_path(c["documents_path"]), [asdict(d) for d in docs])
+    jsonl.write(config.project_path(c["chunks_path"]), [asdict(x) for x in chunks])
 
     sizes = [len(x.text.split()) for x in chunks]
     print(f"raw entries:        {stats['raw']}")

@@ -3,13 +3,12 @@
     python src/corpus_stats.py [--sample 10] [--seed 2]
 """
 import argparse
-import json
 import random
 import re
 from collections import Counter
 from statistics import mean, median
 
-from common import config
+from common import config, jsonl
 
 # common English function words; without them the top-20 is just "the, of, and, ..."
 STOPWORDS = set("""
@@ -20,11 +19,6 @@ each other only all any between new two one based paper propose proposed show re
 """.split())
 
 
-def read_jsonl(path):
-    with open(path, encoding="utf-8") as f:
-        return [json.loads(line) for line in f]
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--sample", type=int, default=10)
@@ -33,9 +27,9 @@ def main():
 
     cfg = config.load()
     c = cfg["corpus"]
-    raw = read_jsonl(config.project_path(c["raw_path"]))
-    docs = read_jsonl(config.project_path(c["documents_path"]))
-    chunks = read_jsonl(config.project_path(c["chunks_path"]))
+    raw = jsonl.read(config.project_path(c["raw_path"]))
+    docs = jsonl.read(config.project_path(c["documents_path"]))
+    chunks = jsonl.read(config.project_path(c["chunks_path"]))
 
     raw_chars = sum(len(r["title"]) + len(r["summary"]) for r in raw)
     doc_words = [len(f"{d['title']}. {d['text']}".split()) for d in docs]

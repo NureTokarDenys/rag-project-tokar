@@ -1,0 +1,7 @@
+model:          BAAI/bge-small-en-v1.5 (max 512 tokens)
+vectors:        5748 x 384, float32, normalized: True
+encoding:       332 s on cpu (17.3 chunks/s)
+indexing:       6.9 s, HNSW {'space': 'cosine', 'ef_construction': 200, 'max_neighbors': 16, 'ef_search': 200}
+vectors only:   8.4 MB
+index on disk:  66.5 MB in data/index/chroma
+collection:     arxiv_cs_ir_2025, metadata: doc_id, position, title, published, categories, url

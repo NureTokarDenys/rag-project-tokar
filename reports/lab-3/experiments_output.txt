@@ -1,0 +1,95 @@
+evaluation set: tests/eval-set.jsonl, 22 queries
+
+index: arxiv_cs_ir_2025, 5748 chunks, model BAAI/bge-small-en-v1.5
+HNSW: {'space': 'cosine', 'ef_construction': 200, 'max_neighbors': 16, 'ef_search': 200}
+
+id   chunk  doc  score  query
+q01      2    2  0.756  Can an LLM such as GPT-4o replace human assessors when judging whether cited doc
+q02      4    4  0.678  LLM reranker that is given the BM25 score of every candidate document in the pro
+q03      1    1  0.779  What score does the BM25-aware LLM reranker reach on BRIGHT and R2MED with DeepS
+q04      1    1  0.847  Do gains of hypothetical-document query expansion come from the LLM already know
+q05      1    1  0.850  When does query expansion with a language model hurt retrieval, for example for 
+q06      1    1  0.858  How to make XTR-style multi-vector retrieval faster than the PLAID engine?
+q07      1    1  0.875  Splitting source code into chunks along syntax tree nodes for code RAG
+q08      8    8  0.832  A model that removes irrelevant sentences from retrieved passages before generat
+q09      1    1  0.819  Why can grounded AI answers with citations to patients' health questions still b
+q10      1    1  0.869  Loss function that penalizes recommending popular items in LightGCN-style graph 
+q11      1    1  0.868  Memory layer for AI agents built on a time-aware knowledge graph, compared with 
+q12     19   18  0.777  Do embedding models miss relevant information that appears at the end of a passa
+q13      1    1  0.823  Does machine unlearning work for next-basket recommendation and how long does a 
+q14      1    1  0.869  Generating personalized playlists from a text prompt at a music streaming servic
+q15      1    1  0.871  Does fusing several query performance prediction methods give better estimates, 
+q16      2    1  0.803  How should click models be designed for interfaces with several horizontal carou
+q17      1    1  0.850  Finding the files of a repository relevant to a bug report using commit messages
+q18      2    2  0.871  LLM agents simulate recommendation dialogs grounded in real user reviews and int
+q19      1    1  0.811  How much does jointly encoding user history and dialog context improve Hit@1 on 
+q20      1    1  0.846  Does combining BM25 and dense retrieval with reciprocal rank fusion reduce LLM h
+q21      2    2  0.858  Benchmark of approximate nearest neighbor indexes on modern embedding datasets w
+q22      1    1  0.893  Improving citation quality of RAG answers by verifying claims with an NLI model
+
+(rank of the relevant chunk / of its document in the top-50, '-' = not found)
+
+                                             R@5   R@10  MRR
+chunk level                                  0.91  0.95  0.792
+document level                               0.91  0.95  0.815
+
+== exact search vs HNSW (bge-small, query instruction)
+                                             R@1   R@3   R@5   R@10  R@20  MRR
+exact (brute force, numpy)                   0.68  0.86  0.91  0.95  1.00  0.792
+HNSW as configured                           0.68  0.86  0.91  0.95  1.00  0.792
+
+== HNSW parameters (top-10 queries; ANN recall = share of the exact top-10 found)
+  M  ef_c  ef_s   R@5   R@10   ANN@10   ms/query   build s
+  4   100    10   0.45  0.50    0.592       0.08       5.4
+  4   100    50   0.86  0.86    0.872       0.09       5.9
+  4   100   100   0.82  0.82    0.932       0.12       5.8
+  4   100   200   0.86  0.91    0.968       0.19       6.2
+  4   200    10   0.64  0.64    0.608       0.07       5.7
+  4   200    50   0.91  0.91    0.897       0.09       5.7
+  4   200   100   0.86  0.91    0.942       0.15       6.1
+  4   200   200   0.91  0.95    0.970       0.24       5.8
+  8   100    10   0.77  0.77    0.818       0.08       5.8
+  8   100    50   0.91  0.95    0.969       0.12       6.0
+  8   100   100   0.86  0.91    0.990       0.16       5.7
+  8   100   200   0.91  0.95    0.996       0.23       5.6
+  8   200    10   0.82  0.86    0.847       0.07       6.3
+  8   200    50   0.91  0.95    0.976       0.13       5.7
+  8   200   100   0.91  0.95    0.995       0.15       5.7
+  8   200   200   0.91  0.95    0.998       0.24       6.2
+ 16   100    10   0.91  0.95    0.882       0.08       5.7
+ 16   100    50   0.91  0.95    0.988       0.16       6.2
+ 16   100   100   0.91  0.95    0.996       0.20       6.4
+ 16   100   200   0.91  0.95    1.000       0.35       6.0
+ 16   200    10   0.91  0.95    0.890       0.08       5.9
+ 16   200    50   0.91  0.95    0.990       0.14       6.1
+ 16   200   100   0.91  0.95    0.999       0.20       5.8
+ 16   200   200   0.91  0.95    1.000       0.28       5.8
+ 32   100    10   0.82  0.86    0.903       0.09       6.0
+ 32   100    50   0.91  0.95    0.989       0.14       5.7
+ 32   100   100   0.91  0.95    0.997       0.20       6.0
+ 32   100   200   0.91  0.95    1.000       0.31       6.3
+ 32   200    10   0.91  0.95    0.907       0.09       6.0
+ 32   200    50   0.91  0.95    0.994       0.15       5.5
+ 32   200   100   0.91  0.95    1.000       0.22       6.2
+ 32   200   200   0.91  0.95    0.999       0.33       5.9
+
+== stability over 3 builds (M 16, ef_c 200; ANN@50 on the evaluation set)
+ef_search 100, build 1: ANN@50 0.980, R@20 1.00, not found: []
+ef_search 100, build 2: ANN@50 0.976, R@20 0.95, not found: ['q12']
+ef_search 100, build 3: ANN@50 0.980, R@20 1.00, not found: []
+ef_search 200, build 1: ANN@50 0.992, R@20 1.00, not found: []
+ef_search 200, build 2: ANN@50 0.992, R@20 1.00, not found: []
+ef_search 200, build 3: ANN@50 0.993, R@20 1.00, not found: []
+
+== query instruction and model (exact search)
+                                             R@1   R@3   R@5   R@10  R@20  MRR
+bge-small, no query instruction              0.73  0.82  0.86  0.91  0.95  0.792
+all-MiniLM-L6-v2                             0.77  0.86  0.91  0.95  0.95  0.829
+
+sentence-transformers/all-MiniLM-L6-v2: dim 384, max 256 tokens, 2322 of 5748 chunks truncated, encoding 158 s
+
+== rank of the relevant chunk per query (q01..q22, top-50)
+bge-small, exact                             2 4 1 1 1 1 1 8 1 1 1 19 1 1 1 2 1 2 1 1 2 1
+bge-small, HNSW as configured                2 4 1 1 1 1 1 8 1 1 1 19 1 1 1 2 1 2 1 1 2 1
+bge-small, no query instruction              1 17 2 1 1 1 1 5 1 1 1 22 1 1 1 2 1 1 1 1 9 1
+all-MiniLM-L6-v2                             1 21 1 1 1 1 1 3 1 1 1 10 1 1 1 2 1 1 1 4 1 1

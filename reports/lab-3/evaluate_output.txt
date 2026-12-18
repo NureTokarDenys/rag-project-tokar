@@ -1,0 +1,34 @@
+evaluation set: tests/eval-set.jsonl, 22 queries
+
+index: arxiv_cs_ir_2025, 5748 chunks, model BAAI/bge-small-en-v1.5
+HNSW: {'space': 'cosine', 'ef_construction': 200, 'max_neighbors': 16, 'ef_search': 200}
+
+id   chunk  doc  score  query
+q01      2    2  0.756  Can an LLM such as GPT-4o replace human assessors when judging whether cited doc
+q02      4    4  0.678  LLM reranker that is given the BM25 score of every candidate document in the pro
+q03      1    1  0.779  What score does the BM25-aware LLM reranker reach on BRIGHT and R2MED with DeepS
+q04      1    1  0.847  Do gains of hypothetical-document query expansion come from the LLM already know
+q05      1    1  0.850  When does query expansion with a language model hurt retrieval, for example for 
+q06      1    1  0.858  How to make XTR-style multi-vector retrieval faster than the PLAID engine?
+q07      1    1  0.875  Splitting source code into chunks along syntax tree nodes for code RAG
+q08      8    8  0.832  A model that removes irrelevant sentences from retrieved passages before generat
+q09      1    1  0.819  Why can grounded AI answers with citations to patients' health questions still b
+q10      1    1  0.869  Loss function that penalizes recommending popular items in LightGCN-style graph 
+q11      1    1  0.868  Memory layer for AI agents built on a time-aware knowledge graph, compared with 
+q12     19   18  0.777  Do embedding models miss relevant information that appears at the end of a passa
+q13      1    1  0.823  Does machine unlearning work for next-basket recommendation and how long does a 
+q14      1    1  0.869  Generating personalized playlists from a text prompt at a music streaming servic
+q15      1    1  0.871  Does fusing several query performance prediction methods give better estimates, 
+q16      2    1  0.803  How should click models be designed for interfaces with several horizontal carou
+q17      1    1  0.850  Finding the files of a repository relevant to a bug report using commit messages
+q18      2    2  0.871  LLM agents simulate recommendation dialogs grounded in real user reviews and int
+q19      1    1  0.811  How much does jointly encoding user history and dialog context improve Hit@1 on 
+q20      1    1  0.846  Does combining BM25 and dense retrieval with reciprocal rank fusion reduce LLM h
+q21      2    2  0.858  Benchmark of approximate nearest neighbor indexes on modern embedding datasets w
+q22      1    1  0.893  Improving citation quality of RAG answers by verifying claims with an NLI model
+
+(rank of the relevant chunk / of its document in the top-50, '-' = not found)
+
+                                             R@5   R@10  MRR
+chunk level                                  0.91  0.95  0.792
+document level                               0.91  0.95  0.815

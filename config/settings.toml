@@ -27,17 +27,25 @@ model = "BAAI/bge-small-en-v1.5"     # 33M parameters, 384 dimensions, max 512 t
 query_instruction = "Represent this sentence for searching relevant passages: "
 batch_size = 32
 normalize = true
+device = "cpu"
 
 [vector_store]
 backend = "chroma"
 path = "data/index/chroma"
 collection = "arxiv_cs_ir_2025"
 distance = "cosine"
+ef_construction = 200                # HNSW, tuned in lab 3 (reports/lab-3/experiments_output.txt)
+max_neighbors = 16
+ef_search = 200                      # 100 is enough for top-10, deeper lists need 200
 
 [retrieval]                          # (labs 3-4)
 top_k = 5
 bm25 = true                          # sparse search with rank_bm25
 rrf_k = 60                           # Reciprocal Rank Fusion constant
+
+[evaluation]
+eval_set = "tests/eval-set.jsonl"
+ks = [5, 10]
 
 [generation]
 backend = "ollama"

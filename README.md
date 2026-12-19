@@ -71,6 +71,8 @@ src/corpus_stats.py      статистика корпусу для data card (�
 src/build_index.py       ембединги всіх чанків -> індекс Chroma (ЛР 3)
 src/search.py            top-k чанків для запиту з командного рядка (ЛР 3)
 src/evaluate_retrieval.py  Recall@k на оцінювальному наборі, експерименти (ЛР 3)
+src/compare_retrievers.py  щільний пошук, BM25 і RRF на оцінювальному наборі та прикладах (ЛР 4)
+src/ask.py               відповідь на запитання з цитатами: пошук + qwen2.5:3b (ЛР 4)
 src/check_env.py         перевірка встановленого стеку
 docs/                    сценарій і архітектура
 reports/lab-N/           звіти лабораторних робіт
@@ -126,6 +128,30 @@ python src/evaluate_retrieval.py --experiments  # + параметри HNSW, т�
 відстанню, HNSW: M = 16, ef_construction = 200, ef_search = 200. Результати й обґрунтування параметрів:
 [reports/lab-3/report.md](reports/lab-3/report.md).
 
+## Пошук і генерація (ЛР 4)
+
+Потрібен запущений Ollama з моделлю `qwen2.5:3b` і побудований індекс (ЛР 3).
+
+```powershell
+python src/ask.py "How are large language models used as rerankers?"
+python src/ask.py "What datasets are used to evaluate conversational recommender systems?" --json answer.json
+python src/ask.py --batch tests/eval-set.jsonl   # відповіді на всі запити набору, статуси й цитати
+python src/compare_retrievers.py    # Recall@k щільного пошуку, BM25 і RRF, поріг відмови, приклади top-5
+```
+
+Конвеєр `ask.py`:
+1. Гібридний пошук: top-20 щільного пошуку (Chroma) і top-20 BM25 (`rank_bm25`, індекс у пам'яті)
+   зливаються через Reciprocal Rank Fusion (k = 60); у промпт ідуть 5 найкращих чанків.
+2. Якщо косинусна подібність найкращого щільного збігу нижча за 0,6, система відмовляє без виклику моделі.
+3. `qwen2.5:3b` через Ollama отримує пронумеровані джерела `[1]`–`[5]` та інструкцію цитувати їх
+   і відмовлятися фразою "The corpus does not contain enough information to answer.".
+4. Контракт: усі цитати `[n]` мають вказувати на знайдені чанки, і хоча б одна цитата обов'язкова.
+   Якщо контракт порушено, модель отримує одну повторну спробу з переліком порушень;
+   після другої невдачі відповідь позначається як `uncertain`.
+
+Вихід — текст відповіді, статус (`answered` / `refused` / `uncertain`), список джерел з arXiv id і
+посиланнями; з `--json` — те саме у файлі JSON. Приклади: [reports/lab-4/ask_examples.txt](reports/lab-4/ask_examples.txt).
+
 ## Етапи
 
 | Теґ | Лабораторна | Стан |
@@ -133,5 +159,5 @@ python src/evaluate_retrieval.py --experiments  # + параметри HNSW, т�
 | `lab-1` | Проєктування: сценарій, корпус, стек, архітектура, репозиторій | виконано |
 | `lab-2` | Збір даних: завантаження, очищення, чанкування, data card | виконано |
 | `lab-3` | Векторні представлення: індекс, Recall@k | виконано |
-| `lab-4` | Пошук і генерація: BM25, RRF, Ollama, контракт цитування | — |
+| `lab-4` | Пошук і генерація: BM25, RRF, Ollama, контракт цитування | виконано |
 | `lab-5` | Тестування: поведінкові й метаморфні тести, ін'єкції промпта | — |

@@ -49,6 +49,7 @@ min_similarity = 0.6                 # refuse without the model if the best dens
 
 [evaluation]
 eval_set = "tests/eval-set.jsonl"
+gold_set = "tests/gold-set.jsonl"    # (lab 5) 36 queries with reference answers, incl. negatives
 ks = [5, 10]
 
 [generation]
@@ -61,3 +62,6 @@ num_predict = 512
 num_ctx = 4096                       # prompt with 5 chunks is about 2000 tokens
 seed = 42
 max_retries = 1                      # one more attempt if the citations break the contract
+
+[guard]                              # (lab 5)
+enabled = true                       # keyword filter against prompt injection on the query and the answer

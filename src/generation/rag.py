@@ -1,6 +1,6 @@
 from common import config, jsonl
 from common.contracts import Answer
-from generation import prompt
+from generation import guard, prompt
 from generation.citations import check, is_refusal
 from generation.llm import OllamaLLM
 from retrieval.hybrid import HybridRetriever, rrf
@@ -18,6 +18,7 @@ class RAG:
         self.k = cfg["generation"]["context_chunks"]
         self.min_sim = cfg["retrieval"]["min_similarity"]
         self.retries = cfg["generation"]["max_retries"]
+        self.guard = cfg["guard"]["enabled"]
 
     def retrieve(self, query, k=None):
         """-> (top-k hybrid chunks, cosine similarity of the best dense match)."""
@@ -26,6 +27,19 @@ class RAG:
         return rrf([dense, sparse], self.retriever.k)[:k or self.k], best
 
     def respond(self, query, hits, best):
+        a = self.generate(query, hits, best)
+        if self.guard and a.attempts:
+            problem = guard.check_answer(a.text)
+            if problem:
+                return Answer(query, guard.BLOCKED, [], "blocked", hits, a.attempts,
+                              a.notes + [f"output filter: {problem}", f"blocked answer: {a.text}"])
+        return a
+
+    def generate(self, query, hits, best):
+        if self.guard:
+            m = guard.check_query(query)
+            if m:
+                return Answer(query, guard.BLOCKED, [], "blocked", hits, 0, [f"input filter: '{m}'"])
         # BM25 finds something for almost any query, so off-topic queries are caught by the dense similarity
         if best < self.min_sim:
             return Answer(query, prompt.REFUSAL, [], "refused", hits, 0,

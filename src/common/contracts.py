@@ -49,6 +49,7 @@ class Answer:
     text: str                   # answer text with citations like [1], [2]
     cited_chunk_ids: list[str]  # every id MUST belong to the chunks retrieved for this query
     status: str = "answered"    # "answered" | "refused" (not enough context) | "uncertain" (contract violated)
+                                # | "blocked" (prompt injection filter, lab 5)
     retrieved: list[RetrievedChunk] = field(default_factory=list)
     attempts: int = 0           # model calls; 0 = refused before generation
     notes: list[str] = field(default_factory=list)  # why the answer was refused or marked uncertain

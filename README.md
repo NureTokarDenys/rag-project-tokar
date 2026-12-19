@@ -68,10 +68,14 @@ src/generation/          промпт, виклик Ollama, перевірка �
 src/evaluation/          Recall@k, поведінкові й метаморфні тести (ЛР 3, 5)
 src/build_corpus.py      пайплайн даних: arXiv -> documents.jsonl, chunks.jsonl (ЛР 2)
 src/corpus_stats.py      статистика корпусу для data card (ЛР 2)
+src/build_index.py       ембединги всіх чанків -> індекс Chroma (ЛР 3)
+src/search.py            top-k чанків для запиту з командного рядка (ЛР 3)
+src/evaluate_retrieval.py  Recall@k на оцінювальному наборі, експерименти (ЛР 3)
 src/check_env.py         перевірка встановленого стеку
 docs/                    сценарій і архітектура
 reports/lab-N/           звіти лабораторних робіт
 tests/                   юніт-тести; оцінювальні набори (ЛР 3, 5)
+tests/eval-set.jsonl     22 пари «запит — релевантний чанк» (ЛР 3)
 data/raw/                завантажені записи arXiv (не комітяться)
 data/processed/          очищений корпус і чанки у JSONL (комітяться)
 data/index/              векторний індекс (не комітиться, ЛР 3)
@@ -109,12 +113,25 @@ python -m unittest discover -s tests
 один JSON-об'єкт на рядок, поля `chunk_id` (`<arXiv id>#<номер>`), `doc_id`, `position`, `text`.
 Чанки — 200 слів з перекриттям 30 слів (15 %).
 
+## Векторний індекс і пошук (ЛР 3)
+
+```powershell
+python src/build_index.py                       # ембединги 5 748 чанків -> data/index/chroma (≈ 6 хв на CPU)
+python src/search.py "How are large language models used as rerankers?"   # top-5 чанків
+python src/evaluate_retrieval.py                # Recall@5, Recall@10, MRR на tests/eval-set.jsonl
+python src/evaluate_retrieval.py --experiments  # + параметри HNSW, точний пошук, інша модель (≈ 8 хв)
+```
+
+Індекс не комітиться: його відтворює `build_index.py`. Модель `BAAI/bge-small-en-v1.5`, Chroma з косинусною
+відстанню, HNSW: M = 16, ef_construction = 200, ef_search = 200. Результати й обґрунтування параметрів:
+[reports/lab-3/report.md](reports/lab-3/report.md).
+
 ## Етапи
 
 | Теґ | Лабораторна | Стан |
 |---|---|---|
 | `lab-1` | Проєктування: сценарій, корпус, стек, архітектура, репозиторій | виконано |
 | `lab-2` | Збір даних: завантаження, очищення, чанкування, data card | виконано |
-| `lab-3` | Векторні представлення: індекс, Recall@k | — |
+| `lab-3` | Векторні представлення: індекс, Recall@k | виконано |
 | `lab-4` | Пошук і генерація: BM25, RRF, Ollama, контракт цитування | — |
 | `lab-5` | Тестування: поведінкові й метаморфні тести, ін'єкції промпта | — |

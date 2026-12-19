@@ -1,0 +1,66 @@
+{
+  "query": "What approaches are proposed for evaluating RAG systems without human annotations?",
+  "status": "answered",
+  "answer": "[1] [3] [5] The proposed approaches for evaluating RAG systems without human annotations include leveraging large language models (LLMs) for annotation of document utility in [5], using LLMs to generate relevance feedback for evaluation in [3], and employing LLMs to maximize the summed marginal likelihood of multiple positive samples per query in [5].",
+  "cited_chunk_ids": [
+    "2504.20119#0",
+    "2508.05512#0",
+    "2504.05220#0"
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "chunk_id": "2504.20119#0",
+      "title": "Can LLMs Be Trusted for Evaluating RAG Systems? A Survey of Methods and Datasets",
+      "url": "https://arxiv.org/abs/2504.20119",
+      "rrf_score": 0.0311,
+      "cited": true
+    },
+    {
+      "n": 2,
+      "chunk_id": "2501.03995#0",
+      "title": "RAG-Check: Evaluating Multimodal Retrieval Augmented Generation Performance",
+      "url": "https://arxiv.org/abs/2501.03995",
+      "rrf_score": 0.02986,
+      "cited": false
+    },
+    {
+      "n": 3,
+      "chunk_id": "2508.05512#0",
+      "title": "RankArena: A Unified Platform for Evaluating Retrieval, Reranking and RAG with Human and LLM Feedback",
+      "url": "https://arxiv.org/abs/2508.05512",
+      "rrf_score": 0.01639,
+      "cited": true
+    },
+    {
+      "n": 4,
+      "chunk_id": "2504.01281#1",
+      "title": "Scaling Test-Time Inference with Policy-Optimized, Dynamic Retrieval-Augmented Generation via KV Caching and Decoding",
+      "url": "https://arxiv.org/abs/2504.01281",
+      "rrf_score": 0.01613,
+      "cited": false
+    },
+    {
+      "n": 5,
+      "chunk_id": "2504.05220#0",
+      "title": "Utility-Focused LLM Annotation for Retrieval and Retrieval-Augmented Generation",
+      "url": "https://arxiv.org/abs/2504.05220",
+      "rrf_score": 0.01613,
+      "cited": true
+    }
+  ],
+  "model_calls": 1,
+  "notes": [],
+  "best_dense_similarity": 0.827,
+  "seconds": {
+    "retrieval": 0.11,
+    "generation": 13.95
+  },
+  "model_calls_stats": [
+    {
+      "prompt_tokens": 1497,
+      "answer_tokens": 74,
+      "seconds": 11.9
+    }
+  ]
+}

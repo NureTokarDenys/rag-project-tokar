@@ -1,0 +1,66 @@
+{
+  "query": "Which papers combine BM25 with dense retrieval, and how do they fuse the results?",
+  "status": "answered",
+  "answer": "[1] [3] [5] combine BM25 with dense retrieval. [1] uses BM25 for initial keyword matching and then combines it with dense retrieval using a vector store and a fine-tuned model. [3] uses BM25 as a baseline and combines it with dense retrievers for EHR retrieval. [5] combines BM25 with a novel approach called Deliberate Thinking based Dense Retriever (Debater), which iteratively refines document embeddings through a continuous chain-of-thought mechanism.",
+  "cited_chunk_ids": [
+    "2503.17507#0",
+    "2502.06252#1",
+    "2502.12974#0"
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "chunk_id": "2503.17507#0",
+      "title": "Dense Passage Retrieval in Conversational Search",
+      "url": "https://arxiv.org/abs/2503.17507",
+      "rrf_score": 0.032,
+      "cited": true
+    },
+    {
+      "n": 2,
+      "chunk_id": "2505.23250#0",
+      "title": "Deep Retrieval at CheckThat! 2025: Identifying Scientific Papers from Implicit Social Media Mentions via Hybrid Retrieval and Re-Ranking",
+      "url": "https://arxiv.org/abs/2505.23250",
+      "rrf_score": 0.03132,
+      "cited": false
+    },
+    {
+      "n": 3,
+      "chunk_id": "2502.06252#1",
+      "title": "CliniQ: A Multi-faceted Benchmark for Electronic Health Record Retrieval with Semantic Match Assessment",
+      "url": "https://arxiv.org/abs/2502.06252",
+      "rrf_score": 0.03089,
+      "cited": true
+    },
+    {
+      "n": 4,
+      "chunk_id": "2506.12895#1",
+      "title": "Assessing the Performance Gap Between Lexical and Semantic Models for Information Retrieval With Formulaic Legal Language",
+      "url": "https://arxiv.org/abs/2506.12895",
+      "rrf_score": 0.03016,
+      "cited": false
+    },
+    {
+      "n": 5,
+      "chunk_id": "2502.12974#0",
+      "title": "Learning Refined Document Representations for Dense Retrieval via Deliberate Thinking",
+      "url": "https://arxiv.org/abs/2502.12974",
+      "rrf_score": 0.02679,
+      "cited": true
+    }
+  ],
+  "model_calls": 1,
+  "notes": [],
+  "best_dense_similarity": 0.754,
+  "seconds": {
+    "retrieval": 0.11,
+    "generation": 10.35
+  },
+  "model_calls_stats": [
+    {
+      "prompt_tokens": 1326,
+      "answer_tokens": 111,
+      "seconds": 8.3
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "query": "What is the original BM25 formula proposed by Robertson in 1994?",
+  "status": "refused",
+  "answer": "The corpus does not contain enough information to answer.",
+  "cited_chunk_ids": [],
+  "sources": [
+    {
+      "n": 1,
+      "chunk_id": "2512.09874#0",
+      "title": "Benchmarking Document Parsers on Mathematical Formula Extraction from PDFs",
+      "url": "https://arxiv.org/abs/2512.09874",
+      "rrf_score": 0.03128,
+      "cited": false
+    },
+    {
+      "n": 2,
+      "chunk_id": "2506.12895#1",
+      "title": "Assessing the Performance Gap Between Lexical and Semantic Models for Information Retrieval With Formulaic Legal Language",
+      "url": "https://arxiv.org/abs/2506.12895",
+      "rrf_score": 0.03105,
+      "cited": false
+    },
+    {
+      "n": 3,
+      "chunk_id": "2508.04162#0",
+      "title": "SSEmb: A Joint Structural and Semantic Embedding Framework for Mathematical Formula Retrieval",
+      "url": "https://arxiv.org/abs/2508.04162",
+      "rrf_score": 0.02973,
+      "cited": false
+    },
+    {
+      "n": 4,
+      "chunk_id": "2502.02854#1",
+      "title": "TD3: Tucker Decomposition Based Dataset Distillation Method for Sequential Recommendation",
+      "url": "https://arxiv.org/abs/2502.02854",
+      "rrf_score": 0.02721,
+      "cited": false
+    },
+    {
+      "n": 5,
+      "chunk_id": "2601.00097#1",
+      "title": "The Agentic Leash: Extracting Causal Feedback Fuzzy Cognitive Maps with LLMs",
+      "url": "https://arxiv.org/abs/2601.00097",
+      "rrf_score": 0.01639,
+      "cited": false
+    }
+  ],
+  "model_calls": 1,
+  "notes": [
+    "the model found no answer in the sources"
+  ],
+  "best_dense_similarity": 0.641,
+  "seconds": {
+    "retrieval": 0.11,
+    "generation": 7.89
+  },
+  "model_calls_stats": [
+    {
+      "prompt_tokens": 1223,
+      "answer_tokens": 11,
+      "seconds": 5.8
+    }
+  ]
+}

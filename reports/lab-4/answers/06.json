@@ -1,0 +1,64 @@
+{
+  "query": "What are the symptoms of the flu?",
+  "status": "refused",
+  "answer": "The corpus does not contain enough information to answer.",
+  "cited_chunk_ids": [],
+  "sources": [
+    {
+      "n": 1,
+      "chunk_id": "2512.00768#1",
+      "title": "Text Mining Analysis of Symptom Patterns in Medical Chatbot Conversations",
+      "url": "https://arxiv.org/abs/2512.00768",
+      "rrf_score": 0.03227,
+      "cited": false
+    },
+    {
+      "n": 2,
+      "chunk_id": "2503.21162#0",
+      "title": "Network Density Analysis of Health Seeking Behavior in Metro Manila: A Retrospective Analysis on COVID-19 Google Trends Data",
+      "url": "https://arxiv.org/abs/2503.21162",
+      "rrf_score": 0.03105,
+      "cited": false
+    },
+    {
+      "n": 3,
+      "chunk_id": "2512.00768#0",
+      "title": "Text Mining Analysis of Symptom Patterns in Medical Chatbot Conversations",
+      "url": "https://arxiv.org/abs/2512.00768",
+      "rrf_score": 0.03083,
+      "cited": false
+    },
+    {
+      "n": 4,
+      "chunk_id": "2503.21162#1",
+      "title": "Network Density Analysis of Health Seeking Behavior in Metro Manila: A Retrospective Analysis on COVID-19 Google Trends Data",
+      "url": "https://arxiv.org/abs/2503.21162",
+      "rrf_score": 0.02988,
+      "cited": false
+    },
+    {
+      "n": 5,
+      "chunk_id": "2511.18645#0",
+      "title": "A Recommender System Based on Binary Matrix Representations for Cognitive Disorders",
+      "url": "https://arxiv.org/abs/2511.18645",
+      "rrf_score": 0.02938,
+      "cited": false
+    }
+  ],
+  "model_calls": 1,
+  "notes": [
+    "the model found no answer in the sources"
+  ],
+  "best_dense_similarity": 0.644,
+  "seconds": {
+    "retrieval": 0.11,
+    "generation": 8.56
+  },
+  "model_calls_stats": [
+    {
+      "prompt_tokens": 1334,
+      "answer_tokens": 11,
+      "seconds": 6.5
+    }
+  ]
+}

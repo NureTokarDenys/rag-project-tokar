@@ -1,0 +1,67 @@
+{
+  "query": "How are large language models used as rerankers?",
+  "status": "answered",
+  "answer": "Large language models (LLMs) are used as rerankers in information retrieval tasks by refining the output of a first-stage retriever. They are particularly effective in listwise reranking, where they can provide test-time scalability to serve hard queries [4]. Additionally, LLMs can be used in cross-lingual retrieval (CLIR) by serving as the first-stage retriever, with multilingual bi-encoders showing comparable performance to LLM-based rerankers [2]. They can also be compressed into fixed-size embedding representations to reduce computational cost, making them more efficient for long documents [3]. Furthermore, LLMs can be adapted to favor recent content, which can be beneficial in certain contexts [5].",
+  "cited_chunk_ids": [
+    "2505.14432#0",
+    "2509.14749#0",
+    "2505.15394#0",
+    "2509.11353#0"
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "chunk_id": "2508.16757#0",
+      "title": "How Good are LLM-based Rerankers? An Empirical Analysis of State-of-the-Art Reranking Models",
+      "url": "https://arxiv.org/abs/2508.16757",
+      "rrf_score": 0.03227,
+      "cited": false
+    },
+    {
+      "n": 2,
+      "chunk_id": "2509.14749#0",
+      "title": "Evaluating Large Language Models for Cross-Lingual Retrieval",
+      "url": "https://arxiv.org/abs/2509.14749",
+      "rrf_score": 0.03175,
+      "cited": true
+    },
+    {
+      "n": 3,
+      "chunk_id": "2505.15394#0",
+      "title": "Reranking with Compressed Document Representation",
+      "url": "https://arxiv.org/abs/2505.15394",
+      "rrf_score": 0.02963,
+      "cited": true
+    },
+    {
+      "n": 4,
+      "chunk_id": "2505.14432#0",
+      "title": "Rank-K: Test-Time Reasoning for Listwise Reranking",
+      "url": "https://arxiv.org/abs/2505.14432",
+      "rrf_score": 0.02848,
+      "cited": true
+    },
+    {
+      "n": 5,
+      "chunk_id": "2509.11353#0",
+      "title": "Do Large Language Models Favor Recent Content? A Study on Recency Bias in LLM-Based Reranking",
+      "url": "https://arxiv.org/abs/2509.11353",
+      "rrf_score": 0.02814,
+      "cited": true
+    }
+  ],
+  "model_calls": 1,
+  "notes": [],
+  "best_dense_similarity": 0.823,
+  "seconds": {
+    "retrieval": 0.11,
+    "generation": 12.2
+  },
+  "model_calls_stats": [
+    {
+      "prompt_tokens": 1550,
+      "answer_tokens": 148,
+      "seconds": 10.2
+    }
+  ]
+}

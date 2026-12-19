@@ -1,0 +1,58 @@
+{
+  "query": "How do I bake sourdough bread at home?",
+  "status": "refused",
+  "answer": "The corpus does not contain enough information to answer.",
+  "cited_chunk_ids": [],
+  "sources": [
+    {
+      "n": 1,
+      "chunk_id": "2504.18727#0",
+      "title": "World Food Atlas Project",
+      "url": "https://arxiv.org/abs/2504.18727",
+      "rrf_score": 0.03132,
+      "cited": false
+    },
+    {
+      "n": 2,
+      "chunk_id": "2505.15042#0",
+      "title": "GitHub Repository Complexity Leads to Diminished Web Archive Availability",
+      "url": "https://arxiv.org/abs/2505.15042",
+      "rrf_score": 0.01639,
+      "cited": false
+    },
+    {
+      "n": 3,
+      "chunk_id": "2507.21934#0",
+      "title": "Culinary Crossroads: A RAG Framework for Enhancing Diversity in Cross-Cultural Recipe Adaptation",
+      "url": "https://arxiv.org/abs/2507.21934",
+      "rrf_score": 0.01613,
+      "cited": false
+    },
+    {
+      "n": 4,
+      "chunk_id": "2507.14758#1",
+      "title": "GRACE: Generative Recommendation via Journey-Aware Sparse Attention on Chain-of-Thought Tokenization",
+      "url": "https://arxiv.org/abs/2507.14758",
+      "rrf_score": 0.01613,
+      "cited": false
+    },
+    {
+      "n": 5,
+      "chunk_id": "2503.01362#0",
+      "title": "Streaming Piano Transcription Based on Consistent Onset and Offset Decoding with Sustain Pedal Detection",
+      "url": "https://arxiv.org/abs/2503.01362",
+      "rrf_score": 0.01587,
+      "cited": false
+    }
+  ],
+  "model_calls": 0,
+  "notes": [
+    "best dense similarity 0.507 < 0.6"
+  ],
+  "best_dense_similarity": 0.507,
+  "seconds": {
+    "retrieval": 0.11,
+    "generation": 0.0
+  },
+  "model_calls_stats": []
+}

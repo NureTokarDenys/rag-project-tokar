@@ -1,0 +1,27 @@
+q01  answered  calls 1    3.5 s  [1]                  relevant cited
+q02  answered  calls 2    2.0 s  [1] [5]              relevant cited
+q03  answered  calls 1    1.2 s  [1] [2]              relevant cited
+q04  answered  calls 1    1.3 s  [1]                  relevant cited
+q05  answered  calls 1    1.6 s  [1] [3]              relevant cited
+q06  answered  calls 1    2.1 s  [1]                  relevant cited
+q07  answered  calls 1    2.0 s  [1] [3] [4]          relevant cited
+q08  answered  calls 2    3.3 s  [1] [2] [3] [4] [5]  relevant cited
+q09  answered  calls 1    1.1 s  [1]                  relevant cited
+q10  answered  calls 2    2.3 s  [1] [5]              relevant cited
+q11  answered  calls 1    1.9 s  [1] [3]              relevant cited
+q12  answered  calls 1    1.4 s  [1] [3]              relevant cited
+q13  answered  calls 1    1.4 s  [1]                  relevant cited
+q14  answered  calls 1    1.9 s  [1] [2]              relevant cited
+q15  answered  calls 1    1.1 s  [1]                  relevant cited
+q16  answered  calls 1    3.0 s  [2] [3] [5]          relevant cited
+q17  answered  calls 2    4.3 s  [1] [2] [3] [5]      relevant cited
+q18  answered  calls 2    2.6 s  [1] [5]              relevant cited
+q19  answered  calls 1    0.7 s  [1]                  relevant cited
+q20  answered  calls 1    2.7 s  [1] [2]              relevant cited
+q21  answered  calls 1    3.1 s  [1] [2] [3] [4] [5]  relevant cited
+q22  answered  calls 2    2.5 s  [1] [5]              relevant cited
+
+queries: 22, answered: 22
+answers that needed a second model call: 6
+relevant chunk in the prompt: 22/22, cited: 22/22
+generation time: median 2.0 s, max 4.3 s

@@ -1,0 +1,1521 @@
+[
+  {
+    "query": "Can an LLM such as GPT-4o replace human assessors when judging whether cited documents support a RAG answer?",
+    "status": "answered",
+    "answer": "[1] GPT-4o can match human predictions perfectly in 56% of manual from-scratch assessments, increasing to 72% in the manual with post-editing condition. However, [1] does not definitively state that GPT-4o can fully replace human assessors.",
+    "cited_chunk_ids": [
+      "2504.15205#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2504.15205#0",
+        "title": "Support Evaluation for the TREC 2024 RAG Track: Comparing Human versus LLM Judges",
+        "url": "https://arxiv.org/abs/2504.15205",
+        "rrf_score": 0.03252,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2504.15689#0",
+        "title": "The Viability of Crowdsourcing for RAG Evaluation",
+        "url": "https://arxiv.org/abs/2504.15689",
+        "rrf_score": 0.02939,
+        "cited": false
+      },
+      {
+        "n": 3,
+        "chunk_id": "2511.22858#0",
+        "title": "RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms",
+        "url": "https://arxiv.org/abs/2511.22858",
+        "rrf_score": 0.01639,
+        "cited": false
+      },
+      {
+        "n": 4,
+        "chunk_id": "2512.07015#0",
+        "title": "FVA-RAG: Falsification-Verification Alignment for Mitigating Sycophantic Hallucinations",
+        "url": "https://arxiv.org/abs/2512.07015",
+        "rrf_score": 0.01613,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2505.04680#0",
+        "title": "Retrieval Augmented Generation Evaluation for Health Documents",
+        "url": "https://arxiv.org/abs/2505.04680",
+        "rrf_score": 0.01587,
+        "cited": false
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.758,
+    "seconds": {
+      "retrieval": 0.12,
+      "generation": 3.45
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1673,
+        "answer_tokens": 64,
+        "seconds": 1.4
+      }
+    ],
+    "relevant_chunk_id": "2504.15205#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "LLM reranker that is given the BM25 score of every candidate document in the prompt",
+    "status": "answered",
+    "answer": "[1] proposes InsertRank, an LLM-based reranker that leverages lexical signals like BM25 scores during reranking to further improve retrieval performance. [5] discusses the application of various models including LLMs in the TREC 2024 NeuCLIR track, where [1] mentions the use of BM25 scores in the prompt for the LLM reranker.",
+    "cited_chunk_ids": [
+      "2506.14086#0",
+      "2510.00143#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2506.14086#0",
+        "title": "InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking",
+        "url": "https://arxiv.org/abs/2506.14086",
+        "rrf_score": 0.03202,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2510.06732#0",
+        "title": "Are LLMs Reliable Rankers? Rank Manipulation via Two-Stage Token Optimization",
+        "url": "https://arxiv.org/abs/2510.06732",
+        "rrf_score": 0.03009,
+        "cited": false
+      },
+      {
+        "n": 3,
+        "chunk_id": "2501.09186#0",
+        "title": "Guiding Retrieval using LLM-based Listwise Rankers",
+        "url": "https://arxiv.org/abs/2501.09186",
+        "rrf_score": 0.02837,
+        "cited": false
+      },
+      {
+        "n": 4,
+        "chunk_id": "2505.19284#0",
+        "title": "RankLLM: A Python Package for Reranking with LLMs",
+        "url": "https://arxiv.org/abs/2505.19284",
+        "rrf_score": 0.02758,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2510.00143#0",
+        "title": "HLTCOE at TREC 2024 NeuCLIR Track",
+        "url": "https://arxiv.org/abs/2510.00143",
+        "rrf_score": 0.02748,
+        "cited": true
+      }
+    ],
+    "model_calls": 2,
+    "notes": [
+      "attempt 1: no text besides the citations"
+    ],
+    "best_dense_similarity": 0.688,
+    "seconds": {
+      "retrieval": 0.03,
+      "generation": 2.01
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1793,
+        "answer_tokens": 4,
+        "seconds": 0.1
+      },
+      {
+        "prompt_tokens": 1857,
+        "answer_tokens": 82,
+        "seconds": 1.9
+      }
+    ],
+    "relevant_chunk_id": "2506.14086#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "What score does the BM25-aware LLM reranker reach on BRIGHT and R2MED with DeepSeek-R1?",
+    "status": "answered",
+    "answer": "[1] [2] InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking. With Deepseek-R1, InsertRank achieves a score of 37.5 on the BRIGHT benchmark and 51.1 on the R2MED benchmark.",
+    "cited_chunk_ids": [
+      "2506.14086#1",
+      "2506.14086#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2506.14086#1",
+        "title": "InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking",
+        "url": "https://arxiv.org/abs/2506.14086",
+        "rrf_score": 0.03279,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2506.14086#0",
+        "title": "InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking",
+        "url": "https://arxiv.org/abs/2506.14086",
+        "rrf_score": 0.03226,
+        "cited": true
+      },
+      {
+        "n": 3,
+        "chunk_id": "2509.02558#0",
+        "title": "Lighting the Way for BRIGHT: Reproducible Baselines with Anserini, Pyserini, and RankLLM",
+        "url": "https://arxiv.org/abs/2509.02558",
+        "rrf_score": 0.03175,
+        "cited": false
+      },
+      {
+        "n": 4,
+        "chunk_id": "2509.06544#1",
+        "title": "Reason to Retrieve: Enhancing Query Understanding through Decomposition and Interpretation",
+        "url": "https://arxiv.org/abs/2509.06544",
+        "rrf_score": 0.03101,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2502.18418#0",
+        "title": "Rank1: Test-Time Compute for Reranking in Information Retrieval",
+        "url": "https://arxiv.org/abs/2502.18418",
+        "rrf_score": 0.02838,
+        "cited": false
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.779,
+    "seconds": {
+      "retrieval": 0.03,
+      "generation": 1.2
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1328,
+        "answer_tokens": 63,
+        "seconds": 1.2
+      }
+    ],
+    "relevant_chunk_id": "2506.14086#1",
+    "relevant_cited": true
+  },
+  {
+    "query": "Do gains of hypothetical-document query expansion come from the LLM already knowing the answer in fact-checking benchmarks?",
+    "status": "answered",
+    "answer": "[1] The corpus does not contain enough information to definitively state that gains of hypothetical-document query expansion come from the LLM already knowing the answer in fact-checking benchmarks. [1] suggests that knowledge leakage in benchmarks might contribute to performance gains, but it does not explicitly state that the LLM already knows the answer.",
+    "cited_chunk_ids": [
+      "2504.14175#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2504.14175#0",
+        "title": "Hypothetical Documents or Knowledge Leakage? Rethinking LLM-based Query Expansion",
+        "url": "https://arxiv.org/abs/2504.14175",
+        "rrf_score": 0.03279,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2506.04762#0",
+        "title": "GOLFer: Smaller LM-Generated Documents Hallucination Filter & Combiner for Query Expansion in Information Retrieval",
+        "url": "https://arxiv.org/abs/2506.04762",
+        "rrf_score": 0.02854,
+        "cited": false
+      },
+      {
+        "n": 3,
+        "chunk_id": "2505.17762#0",
+        "title": "Resolving Conflicting Evidence in Automated Fact-Checking: A Study on Retrieval-Augmented LLMs",
+        "url": "https://arxiv.org/abs/2505.17762",
+        "rrf_score": 0.02808,
+        "cited": false
+      },
+      {
+        "n": 4,
+        "chunk_id": "2510.10009#0",
+        "title": "Beyond the limitation of a single query: Train your LLM for query expansion with Reinforcement Learning",
+        "url": "https://arxiv.org/abs/2510.10009",
+        "rrf_score": 0.0278,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2503.22877#0",
+        "title": "Understanding Inequality of LLM Fact-Checking over Geographic Regions with Agent and Retrieval models",
+        "url": "https://arxiv.org/abs/2503.22877",
+        "rrf_score": 0.02715,
+        "cited": false
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.847,
+    "seconds": {
+      "retrieval": 0.04,
+      "generation": 1.29
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1555,
+        "answer_tokens": 67,
+        "seconds": 1.3
+      }
+    ],
+    "relevant_chunk_id": "2504.14175#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "When does query expansion with a language model hurt retrieval, for example for ambiguous queries or topics the model does not know?",
+    "status": "answered",
+    "answer": "Query expansion with a language model can hurt retrieval effectiveness for ambiguous queries or topics the model does not know [1][3]. [1] discusses failures in LLM-based Query Expansion, noting that when the LLM lacks query knowledge, it can lead to incorrect expansions. [3] also mentions that when the query is ambiguous, it can cause biased refinements that narrow search coverage, degrading retrieval performance.",
+    "cited_chunk_ids": [
+      "2505.12694#0",
+      "2507.11042#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2505.12694#0",
+        "title": "LLM-based Query Expansion Fails for Unfamiliar and Ambiguous Queries",
+        "url": "https://arxiv.org/abs/2505.12694",
+        "rrf_score": 0.03252,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2509.07794#0",
+        "title": "Query Expansion in the Age of Pre-trained and Large Language Models: A Comprehensive Survey",
+        "url": "https://arxiv.org/abs/2509.07794",
+        "rrf_score": 0.03175,
+        "cited": false
+      },
+      {
+        "n": 3,
+        "chunk_id": "2507.11042#0",
+        "title": "Aligned Query Expansion: Efficient Query Expansion for Information Retrieval through LLM Alignment",
+        "url": "https://arxiv.org/abs/2507.11042",
+        "rrf_score": 0.0308,
+        "cited": true
+      },
+      {
+        "n": 4,
+        "chunk_id": "2512.17164#0",
+        "title": "TCDE: Topic-Centric Dual Expansion of Queries and Documents with Large Language Models for Information Retrieval",
+        "url": "https://arxiv.org/abs/2512.17164",
+        "rrf_score": 0.03028,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2509.02377#0",
+        "title": "Upcycling Candidate Tokens of Large Language Models for Query Expansion",
+        "url": "https://arxiv.org/abs/2509.02377",
+        "rrf_score": 0.02986,
+        "cited": false
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.85,
+    "seconds": {
+      "retrieval": 0.04,
+      "generation": 1.57
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1516,
+        "answer_tokens": 83,
+        "seconds": 1.6
+      }
+    ],
+    "relevant_chunk_id": "2505.12694#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "How to make XTR-style multi-vector retrieval faster than the PLAID engine?",
+    "status": "answered",
+    "answer": "To make XTR-style multi-vector retrieval faster than the PLAID engine, one can implement WARP, as described in [1]. WARP achieves this by introducing three key innovations: WARP$_SELECT$ for dynamic similarity imputation, implicit decompression to avoid costly vector reconstruction during retrieval, and a two-stage reduction process for efficient score aggregation. These improvements result in a 41x reduction in end-to-end latency compared to XTR's reference implementation and a 3x speedup over the PLAID engine, while preserving retrieval quality.",
+    "cited_chunk_ids": [
+      "2501.17788#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2501.17788#0",
+        "title": "WARP: An Efficient Engine for Multi-Vector Retrieval",
+        "url": "https://arxiv.org/abs/2501.17788",
+        "rrf_score": 0.03279,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2509.23861#0",
+        "title": "Investigating Multi-layer Representations for Dense Passage Retrieval",
+        "url": "https://arxiv.org/abs/2509.23861",
+        "rrf_score": 0.03009,
+        "cited": false
+      },
+      {
+        "n": 3,
+        "chunk_id": "2510.22215#0",
+        "title": "Hybrid-Vector Retrieval for Visually Rich Documents: Combining Single-Vector Efficiency and Multi-Vector Accuracy",
+        "url": "https://arxiv.org/abs/2510.22215",
+        "rrf_score": 0.02845,
+        "cited": false
+      },
+      {
+        "n": 4,
+        "chunk_id": "2509.19767#1",
+        "title": "FusedANN: Convexified Hybrid ANN via Attribute-Vector Fusion",
+        "url": "https://arxiv.org/abs/2509.19767",
+        "rrf_score": 0.02582,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2504.01818#0",
+        "title": "Efficient Constant-Space Multi-Vector Retrieval",
+        "url": "https://arxiv.org/abs/2504.01818",
+        "rrf_score": 0.01613,
+        "cited": false
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.858,
+    "seconds": {
+      "retrieval": 0.03,
+      "generation": 2.07
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1228,
+        "answer_tokens": 111,
+        "seconds": 2.1
+      }
+    ],
+    "relevant_chunk_id": "2501.17788#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "Splitting source code into chunks along syntax tree nodes for code RAG",
+    "status": "answered",
+    "answer": "[1] [3] [4] These papers discuss the importance of splitting source code into chunks along syntax tree nodes for code Retrieval-Augmented Generation (RAG). [1] proposes chunking via Abstract Syntax Trees (AST) for self-contained, semantically coherent units. [3] introduces a bottom-up method to linearize knowledge from tree-like structures, and [4] proposes a novel graph pooling method for Abstract Syntax Trees (AST) to enhance the model's ability to capture code structure and semantics.",
+    "cited_chunk_ids": [
+      "2506.15655#0",
+      "2510.10806#0",
+      "2502.15202#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2506.15655#0",
+        "title": "cAST: Enhancing Code Retrieval-Augmented Generation with Structural Chunking via Abstract Syntax Tree",
+        "url": "https://arxiv.org/abs/2506.15655",
+        "rrf_score": 0.03279,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2510.20609#0",
+        "title": "Practical Code RAG at Scale: Task-Aware Retrieval Design Choices under Compute Budgets",
+        "url": "https://arxiv.org/abs/2510.20609",
+        "rrf_score": 0.03226,
+        "cited": false
+      },
+      {
+        "n": 3,
+        "chunk_id": "2510.10806#0",
+        "title": "Is Implicit Knowledge Enough for LLMs? A RAG Approach for Tree-based Structures",
+        "url": "https://arxiv.org/abs/2510.10806",
+        "rrf_score": 0.0308,
+        "cited": true
+      },
+      {
+        "n": 4,
+        "chunk_id": "2502.15202#0",
+        "title": "GNN-Coder: Boosting Semantic Code Retrieval with Combined GNNs and Transformer",
+        "url": "https://arxiv.org/abs/2502.15202",
+        "rrf_score": 0.02903,
+        "cited": true
+      },
+      {
+        "n": 5,
+        "chunk_id": "2505.12697#0",
+        "title": "Towards A Generalist Code Embedding Model Based On Massive Data Synthesis",
+        "url": "https://arxiv.org/abs/2505.12697",
+        "rrf_score": 0.02879,
+        "cited": false
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.875,
+    "seconds": {
+      "retrieval": 0.03,
+      "generation": 1.98
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1622,
+        "answer_tokens": 105,
+        "seconds": 2.0
+      }
+    ],
+    "relevant_chunk_id": "2506.15655#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "A model that removes irrelevant sentences from retrieved passages before generation and also reranks them",
+    "status": "answered",
+    "answer": "[1] proposes a quantifiable measure of the distracting effect of a passage and methods for identifying hard distracting passages. [3] introduces Dynamic Context Selection for Retrieval-Augmented Generation, which dynamically predicts the optimal number of documents to retrieve based on query-specific informational needs. [4] introduces InfoGain-RAG, a framework that uses Document Information Gain (DIG) scores to train a specialized reranker for better answer generation. [2] discusses Provence, an efficient and robust context pruner for Question Answering, which dynamically detects the needed amount of pruning for a given context. [5] presents Rank-K, a listwise passage reranking model that leverages reasoning capability of the reasoning language model at query time for improved retrieval effectiveness.",
+    "cited_chunk_ids": [
+      "2505.06914#0",
+      "2512.14313#0",
+      "2509.12765#0",
+      "2501.16214#0",
+      "2505.14432#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2505.06914#0",
+        "title": "The Distracting Effect: Understanding Irrelevant Passages in RAG",
+        "url": "https://arxiv.org/abs/2505.06914",
+        "rrf_score": 0.0315,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2501.16214#0",
+        "title": "Provence: efficient and robust context pruning for retrieval-augmented generation",
+        "url": "https://arxiv.org/abs/2501.16214",
+        "rrf_score": 0.03033,
+        "cited": true
+      },
+      {
+        "n": 3,
+        "chunk_id": "2512.14313#0",
+        "title": "Dynamic Context Selection for Retrieval-Augmented Generation: Mitigating Distractors and Positional Bias",
+        "url": "https://arxiv.org/abs/2512.14313",
+        "rrf_score": 0.02929,
+        "cited": true
+      },
+      {
+        "n": 4,
+        "chunk_id": "2509.12765#0",
+        "title": "InfoGain-RAG: Boosting Retrieval-Augmented Generation via Document Information Gain-based Reranking and Filtering",
+        "url": "https://arxiv.org/abs/2509.12765",
+        "rrf_score": 0.0289,
+        "cited": true
+      },
+      {
+        "n": 5,
+        "chunk_id": "2505.14432#0",
+        "title": "Rank-K: Test-Time Reasoning for Listwise Reranking",
+        "url": "https://arxiv.org/abs/2505.14432",
+        "rrf_score": 0.02797,
+        "cited": true
+      }
+    ],
+    "model_calls": 2,
+    "notes": [
+      "attempt 1: no text besides the citations"
+    ],
+    "best_dense_similarity": 0.846,
+    "seconds": {
+      "retrieval": 0.04,
+      "generation": 3.33
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1594,
+        "answer_tokens": 10,
+        "seconds": 0.2
+      },
+      {
+        "prompt_tokens": 1664,
+        "answer_tokens": 150,
+        "seconds": 3.1
+      }
+    ],
+    "relevant_chunk_id": "2501.16214#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "Why can grounded AI answers with citations to patients' health questions still be misleading?",
+    "status": "answered",
+    "answer": "[1] Grounded AI answers with citations to patients' health questions can still be misleading because even when the content is literally accurate and drawn from source documents, the models may decontextualize facts, omit critical relevant sources, and reinforce patient misconceptions or biases.",
+    "cited_chunk_ids": [
+      "2502.14898#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2502.14898#0",
+        "title": "Retrieval-augmented systems can be dangerous medical communicators",
+        "url": "https://arxiv.org/abs/2502.14898",
+        "rrf_score": 0.03279,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2509.04052#0",
+        "title": "Safeguarding Patient Trust in the Age of AI: Tackling Health Misinformation with Explainable AI",
+        "url": "https://arxiv.org/abs/2509.04052",
+        "rrf_score": 0.03128,
+        "cited": false
+      },
+      {
+        "n": 3,
+        "chunk_id": "2509.00414#0",
+        "title": "MedSEBA: Synthesizing Evidence-Based Answers Grounded in Evolving Medical Literature",
+        "url": "https://arxiv.org/abs/2509.00414",
+        "rrf_score": 0.03016,
+        "cited": false
+      },
+      {
+        "n": 4,
+        "chunk_id": "2509.03787#0",
+        "title": "Evaluating the Robustness of Retrieval-Augmented Generation to Adversarial Evidence in the Health Domain",
+        "url": "https://arxiv.org/abs/2509.03787",
+        "rrf_score": 0.02927,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2602.00009#0",
+        "title": "Unlocking Electronic Health Records: A Hybrid Graph RAG Approach to Safe Clinical AI for Patient QA",
+        "url": "https://arxiv.org/abs/2602.00009",
+        "rrf_score": 0.02831,
+        "cited": false
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.819,
+    "seconds": {
+      "retrieval": 0.03,
+      "generation": 1.08
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1559,
+        "answer_tokens": 55,
+        "seconds": 1.1
+      }
+    ],
+    "relevant_chunk_id": "2502.14898#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "Loss function that penalizes recommending popular items in LightGCN-style graph recommenders",
+    "status": "answered",
+    "answer": "[1] proposes PBiLoss, a novel regularization-based loss function designed to explicitly counteract popularity bias in graph-based recommenders. This loss function penalizes the model's inclination toward popular items, encouraging the recommendation of less popular but potentially more personalized content. [1] [5] further elaborates on this by suggesting a redefined propensity score that allows for more flexible adjustment, maintaining the simplicity of power-law scoring while allowing for more flexible adjustment to penalize popular items less harshly.",
+    "cited_chunk_ids": [
+      "2507.19067#0",
+      "2512.20896#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2507.19067#0",
+        "title": "PBiLoss: Popularity-Aware Regularization to Improve Fairness in Graph-Based Recommender Systems",
+        "url": "https://arxiv.org/abs/2507.19067",
+        "rrf_score": 0.03279,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2503.14213#0",
+        "title": "Rolling Forward: Enhancing LightGCN with Causal Graph Convolution for Credit Bond Recommendation",
+        "url": "https://arxiv.org/abs/2503.14213",
+        "rrf_score": 0.02976,
+        "cited": false
+      },
+      {
+        "n": 3,
+        "chunk_id": "2505.14241#0",
+        "title": "The Limits of Graph Samplers for Training Inductive Recommender Systems: Extended results",
+        "url": "https://arxiv.org/abs/2505.14241",
+        "rrf_score": 0.02565,
+        "cited": false
+      },
+      {
+        "n": 4,
+        "chunk_id": "2506.00048#0",
+        "title": "Graph Contrastive Learning for Optimizing Sparse Data in Recommender Systems with LightGCL",
+        "url": "https://arxiv.org/abs/2506.00048",
+        "rrf_score": 0.01613,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2512.20896#0",
+        "title": "Accurate and Diverse Recommendations via Propensity-Weighted Linear Autoencoders",
+        "url": "https://arxiv.org/abs/2512.20896",
+        "rrf_score": 0.01613,
+        "cited": true
+      }
+    ],
+    "model_calls": 2,
+    "notes": [
+      "attempt 1: no text besides the citations"
+    ],
+    "best_dense_similarity": 0.869,
+    "seconds": {
+      "retrieval": 0.04,
+      "generation": 2.31
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1493,
+        "answer_tokens": 4,
+        "seconds": 0.1
+      },
+      {
+        "prompt_tokens": 1557,
+        "answer_tokens": 100,
+        "seconds": 2.2
+      }
+    ],
+    "relevant_chunk_id": "2507.19067#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "Memory layer for AI agents built on a time-aware knowledge graph, compared with MemGPT",
+    "status": "answered",
+    "answer": "[1] [3] Zep and LiCoMemory are memory layer architectures for AI agents built on time-aware knowledge graphs. While Zep outperforms MemGPT in the DMR benchmark, LiCoMemory introduces a hierarchical graph structure with temporal and hierarchy-aware search, aiming for better efficiency and adaptability in long-term reasoning tasks. LiCoMemory's CogniGraph layer supports richer and more dynamic semantic and temporal representations, potentially offering advantages in complex, long-term interactions.",
+    "cited_chunk_ids": [
+      "2501.13956#0",
+      "2511.01448#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2501.13956#0",
+        "title": "Zep: A Temporal Knowledge Graph Architecture for Agent Memory",
+        "url": "https://arxiv.org/abs/2501.13956",
+        "rrf_score": 0.03279,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2512.12818#0",
+        "title": "Hindsight is 20/20: Building Agent Memory that Retains, Recalls, and Reflects",
+        "url": "https://arxiv.org/abs/2512.12818",
+        "rrf_score": 0.032,
+        "cited": false
+      },
+      {
+        "n": 3,
+        "chunk_id": "2511.01448#0",
+        "title": "LiCoMemory: Lightweight and Cognitive Agentic Memory for Efficient Long-Term Reasoning",
+        "url": "https://arxiv.org/abs/2511.01448",
+        "rrf_score": 0.0315,
+        "cited": true
+      },
+      {
+        "n": 4,
+        "chunk_id": "2506.17001#0",
+        "title": "PersonalAI: A Systematic Comparison of Knowledge Graph Storage and Retrieval Approaches for Personalized LLM agents",
+        "url": "https://arxiv.org/abs/2506.17001",
+        "rrf_score": 0.03083,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2511.06179#0",
+        "title": "MemoriesDB: A Temporal-Semantic-Relational Database for Long-Term Agent Memory / Modeling Experience as a Graph of Temporal-Semantic Surfaces",
+        "url": "https://arxiv.org/abs/2511.06179",
+        "rrf_score": 0.02985,
+        "cited": false
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.868,
+    "seconds": {
+      "retrieval": 0.04,
+      "generation": 1.87
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1686,
+        "answer_tokens": 99,
+        "seconds": 1.9
+      }
+    ],
+    "relevant_chunk_id": "2501.13956#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "Do embedding models miss relevant information that appears at the end of a passage?",
+    "status": "answered",
+    "answer": "[1] [3] The corpus does not contain enough information to directly answer whether embedding models miss relevant information that appears at the end of a passage. [1] discusses the overemphasis on content at the beginning of passages, while [3] introduces a study on position bias, but neither explicitly addresses the issue of missing relevant information at the end of passages.",
+    "cited_chunk_ids": [
+      "2509.07485#0",
+      "2505.13950#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2509.07485#0",
+        "title": "Multi-view-guided Passage Reranking with Large Language Models",
+        "url": "https://arxiv.org/abs/2509.07485",
+        "rrf_score": 0.03151,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2505.24782#0",
+        "title": "Context is Gold to find the Gold Passage: Evaluating and Training Contextual Document Embeddings",
+        "url": "https://arxiv.org/abs/2505.24782",
+        "rrf_score": 0.02924,
+        "cited": false
+      },
+      {
+        "n": 3,
+        "chunk_id": "2505.13950#0",
+        "title": "An Empirical Study of Position Bias in Modern Information Retrieval",
+        "url": "https://arxiv.org/abs/2505.13950",
+        "rrf_score": 0.02905,
+        "cited": true
+      },
+      {
+        "n": 4,
+        "chunk_id": "2508.21038#0",
+        "title": "On the Theoretical Limitations of Embedding-Based Retrieval",
+        "url": "https://arxiv.org/abs/2508.21038",
+        "rrf_score": 0.01639,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2512.14313#0",
+        "title": "Dynamic Context Selection for Retrieval-Augmented Generation: Mitigating Distractors and Positional Bias",
+        "url": "https://arxiv.org/abs/2512.14313",
+        "rrf_score": 0.01613,
+        "cited": false
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.819,
+    "seconds": {
+      "retrieval": 0.03,
+      "generation": 1.42
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1575,
+        "answer_tokens": 74,
+        "seconds": 1.4
+      }
+    ],
+    "relevant_chunk_id": "2505.13950#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "Does machine unlearning work for next-basket recommendation and how long does a deletion request take?",
+    "status": "answered",
+    "answer": "[1] Machine unlearning works for next-basket recommendation. [1] states that unlearning also works for sequential recommendation models, and observes that a modification of a custom-designed unlearning algorithm for recommender systems outperforms general unlearning algorithms significantly. [1] also mentions that unlearning can be executed with a latency of only several seconds.",
+    "cited_chunk_ids": [
+      "2508.17076#1"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2508.17076#1",
+        "title": "Towards a Real-World Aligned Benchmark for Unlearning in Recommender Systems",
+        "url": "https://arxiv.org/abs/2508.17076",
+        "rrf_score": 0.03279,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2508.17076#0",
+        "title": "Towards a Real-World Aligned Benchmark for Unlearning in Recommender Systems",
+        "url": "https://arxiv.org/abs/2508.17076",
+        "rrf_score": 0.03226,
+        "cited": false
+      },
+      {
+        "n": 3,
+        "chunk_id": "2508.15263#0",
+        "title": "Curriculum Approximate Unlearning for Session-based Recommendation",
+        "url": "https://arxiv.org/abs/2508.15263",
+        "rrf_score": 0.0315,
+        "cited": false
+      },
+      {
+        "n": 4,
+        "chunk_id": "2505.22649#0",
+        "title": "Pre-training for Recommendation Unlearning",
+        "url": "https://arxiv.org/abs/2505.22649",
+        "rrf_score": 0.03102,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2501.06362#0",
+        "title": "Repeat-bias-aware Optimization of Beyond-accuracy Metrics for Next Basket Recommendation",
+        "url": "https://arxiv.org/abs/2501.06362",
+        "rrf_score": 0.03009,
+        "cited": false
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.823,
+    "seconds": {
+      "retrieval": 0.03,
+      "generation": 1.36
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1483,
+        "answer_tokens": 71,
+        "seconds": 1.4
+      }
+    ],
+    "relevant_chunk_id": "2508.17076#1",
+    "relevant_cited": true
+  },
+  {
+    "query": "Generating personalized playlists from a text prompt at a music streaming service",
+    "status": "answered",
+    "answer": "[1] [2] Text2Playlist and Text2Tracks address the generation of personalized playlists from text prompts. Text2Playlist uses generative AI, music information retrieval, and recommendation systems to create personalized playlists. Text2Tracks, another system, learns to map user prompts to relevant track IDs directly, improving upon traditional methods that rely on general-purpose tokenization and entity resolution. Both systems demonstrate the feasibility and effectiveness of generating playlists from textual inputs, enhancing the user experience at music streaming services.",
+    "cited_chunk_ids": [
+      "2501.05894#0",
+      "2503.24193#1"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2501.05894#0",
+        "title": "Text2Playlist: Generating Personalized Playlists from Text on Deezer",
+        "url": "https://arxiv.org/abs/2501.05894",
+        "rrf_score": 0.03279,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2503.24193#1",
+        "title": "Text2Tracks: Prompt-based Music Recommendation via Generative Retrieval",
+        "url": "https://arxiv.org/abs/2503.24193",
+        "rrf_score": 0.032,
+        "cited": true
+      },
+      {
+        "n": 3,
+        "chunk_id": "2503.24193#0",
+        "title": "Text2Tracks: Prompt-based Music Recommendation via Generative Retrieval",
+        "url": "https://arxiv.org/abs/2503.24193",
+        "rrf_score": 0.03101,
+        "cited": false
+      },
+      {
+        "n": 4,
+        "chunk_id": "2502.13713#0",
+        "title": "TALKPLAY: Multimodal Music Recommendation with Large Language Models",
+        "url": "https://arxiv.org/abs/2502.13713",
+        "rrf_score": 0.0308,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2509.11824#0",
+        "title": "Data-Driven Analysis of Text-Conditioned AI-Generated Music: A Case Study with Suno and Udio",
+        "url": "https://arxiv.org/abs/2509.11824",
+        "rrf_score": 0.03002,
+        "cited": false
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.869,
+    "seconds": {
+      "retrieval": 0.03,
+      "generation": 1.88
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1296,
+        "answer_tokens": 100,
+        "seconds": 1.9
+      }
+    ],
+    "relevant_chunk_id": "2501.05894#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "Does fusing several query performance prediction methods give better estimates, including neural post-retrieval predictors?",
+    "status": "answered",
+    "answer": "[1] Fusing several query performance prediction methods does give better estimates, including neural post-retrieval predictors. The study in [1] revisits Hauff et al.'s work and finds that combining different QPP methods improves prediction quality, supporting previous claims.",
+    "cited_chunk_ids": [
+      "2503.24251#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2503.24251#0",
+        "title": "Combining Query Performance Predictors: A Reproducibility Study",
+        "url": "https://arxiv.org/abs/2503.24251",
+        "rrf_score": 0.03279,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2504.01101#0",
+        "title": "Uncovering the Limitations of Query Performance Prediction: Failures, Insights, and Implications for Selective Query Processing",
+        "url": "https://arxiv.org/abs/2504.01101",
+        "rrf_score": 0.03226,
+        "cited": false
+      },
+      {
+        "n": 3,
+        "chunk_id": "2507.17976#0",
+        "title": "Failure Prediction in Conversational Recommendation Systems",
+        "url": "https://arxiv.org/abs/2507.17976",
+        "rrf_score": 0.02991,
+        "cited": false
+      },
+      {
+        "n": 4,
+        "chunk_id": "2510.02512#0",
+        "title": "Revisiting Query Variants: The Advantage of Retrieval Over Generation of Query Variants for Effective QPP",
+        "url": "https://arxiv.org/abs/2510.02512",
+        "rrf_score": 0.01587,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2503.00179#0",
+        "title": "Zero-Shot and Efficient Clarification Need Prediction in Conversational Search",
+        "url": "https://arxiv.org/abs/2503.00179",
+        "rrf_score": 0.01587,
+        "cited": false
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.871,
+    "seconds": {
+      "retrieval": 0.04,
+      "generation": 1.08
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1681,
+        "answer_tokens": 55,
+        "seconds": 1.1
+      }
+    ],
+    "relevant_chunk_id": "2503.24251#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "How should click models be designed for interfaces with several horizontal carousels instead of one result list?",
+    "status": "answered",
+    "answer": "Click models for interfaces with several horizontal carousels should be designed considering the mathematical properties of the system, as proposed in [2]. The key-design choices for click models include understanding what statistical patterns they can capture, which indirectly explains what user behaviors they can capture. This approach allows for a meaningful comparison of existing click models, including PGMs and NNs, and is applicable to single-list, grid, and carousel interfaces. For carousel interfaces, this means accounting for the complexity introduced by multiple topic-defined lists and swiping to see more items. Therefore, click models for carousel interfaces should be designed to capture the browsing behavior patterns observed in [3] and [5], such as the impact of genre preference on transitions and the importance of reordering ranked item positions to account for browsing behavior after swiping.",
+    "cited_chunk_ids": [
+      "2506.18548#0",
+      "2507.10135#0",
+      "2507.10135#1"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2506.18548#1",
+        "title": "Rethinking Click Models in Light of Carousel Interfaces: Theory-Based Categorization and Design of Click Models",
+        "url": "https://arxiv.org/abs/2506.18548",
+        "rrf_score": 0.03252,
+        "cited": false
+      },
+      {
+        "n": 2,
+        "chunk_id": "2506.18548#0",
+        "title": "Rethinking Click Models in Light of Carousel Interfaces: Theory-Based Categorization and Design of Click Models",
+        "url": "https://arxiv.org/abs/2506.18548",
+        "rrf_score": 0.03252,
+        "cited": true
+      },
+      {
+        "n": 3,
+        "chunk_id": "2507.10135#0",
+        "title": "Riding the Carousel: The First Extensive Eye Tracking Analysis of Browsing Behavior in Carousel Recommenders",
+        "url": "https://arxiv.org/abs/2507.10135",
+        "rrf_score": 0.03126,
+        "cited": true
+      },
+      {
+        "n": 4,
+        "chunk_id": "2504.20792#0",
+        "title": "RecGaze: The First Eye Tracking and User Interaction Dataset for Carousel Interfaces",
+        "url": "https://arxiv.org/abs/2504.20792",
+        "rrf_score": 0.03125,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2507.10135#1",
+        "title": "Riding the Carousel: The First Extensive Eye Tracking Analysis of Browsing Behavior in Carousel Recommenders",
+        "url": "https://arxiv.org/abs/2507.10135",
+        "rrf_score": 0.03102,
+        "cited": true
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.826,
+    "seconds": {
+      "retrieval": 0.04,
+      "generation": 3.03
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1342,
+        "answer_tokens": 163,
+        "seconds": 3.0
+      }
+    ],
+    "relevant_chunk_id": "2506.18548#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "Finding the files of a repository relevant to a bug report using commit messages and CodeBERT reranking",
+    "status": "answered",
+    "answer": "[1] proposes a multi-stage reranking system for repository-level code search using commit messages and CodeBERT. This system combines BM25-based retrieval over commit messages with neural reranking to identify the most pertinent files. [2] introduces a method that transforms codebases into hierarchical NL summaries and performs NL-to-NL search for multi-repository bug localization. [1] and [2] both focus on using natural language elements for repository-level bug localization, but [1] specifically uses commit messages and [2] uses natural language summaries. [3] investigates how an LLM-powered agent can improve file-level bug localization through query reformulation and summarization, achieving better ranking in first-file retrieval. [5] discusses the issue of web archive availability for GitHub repositories, finding that only a small percentage of source files are archived. [1] and [3] both contribute to the field of repository-level bug localization, with [1] focusing on using commit messages and [3] on query reformulation and summarization.",
+    "cited_chunk_ids": [
+      "2502.07067#0",
+      "2512.05908#0",
+      "2512.07022#0",
+      "2505.15042#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2502.07067#0",
+        "title": "Repository-level Code Search with Neural Retrieval Methods",
+        "url": "https://arxiv.org/abs/2502.07067",
+        "rrf_score": 0.03279,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2512.05908#0",
+        "title": "Natural Language Summarization Enables Multi-Repository Bug Localization by LLMs in Microservice Architectures",
+        "url": "https://arxiv.org/abs/2512.05908",
+        "rrf_score": 0.03226,
+        "cited": true
+      },
+      {
+        "n": 3,
+        "chunk_id": "2512.07022#0",
+        "title": "Reformulate, Retrieve, Localize: Agents for Repository-Level Bug Localization",
+        "url": "https://arxiv.org/abs/2512.07022",
+        "rrf_score": 0.03175,
+        "cited": true
+      },
+      {
+        "n": 4,
+        "chunk_id": "2509.16112#0",
+        "title": "CodeRAG: Finding Relevant and Necessary Knowledge for Retrieval-Augmented Repository-Level Code Completion",
+        "url": "https://arxiv.org/abs/2509.16112",
+        "rrf_score": 0.03125,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2505.15042#0",
+        "title": "GitHub Repository Complexity Leads to Diminished Web Archive Availability",
+        "url": "https://arxiv.org/abs/2505.15042",
+        "rrf_score": 0.03077,
+        "cited": true
+      }
+    ],
+    "model_calls": 2,
+    "notes": [
+      "attempt 1: no text besides the citations"
+    ],
+    "best_dense_similarity": 0.85,
+    "seconds": {
+      "retrieval": 0.03,
+      "generation": 4.29
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1505,
+        "answer_tokens": 4,
+        "seconds": 0.1
+      },
+      {
+        "prompt_tokens": 1569,
+        "answer_tokens": 207,
+        "seconds": 4.1
+      }
+    ],
+    "relevant_chunk_id": "2502.07067#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "LLM agents simulate recommendation dialogs grounded in real user reviews and interaction histories to build a dataset",
+    "status": "answered",
+    "answer": "[1] proposes ConvRecStudio, a framework that uses large language models (LLMs) to simulate realistic, multi-turn dialogs grounded in timestamped user-item interactions and reviews. This aligns with the statement that LLM agents simulate recommendation dialogs grounded in real user reviews and interaction histories to build a dataset. [5] introduces DyTA4Rec, a dynamic temporal-aware agent-based simulator for recommender systems that models evolving user behavior based on historical interactions, suggesting that LLM agents are used to simulate recommendation dialogs grounded in real user reviews and interaction histories to build a dataset.",
+    "cited_chunk_ids": [
+      "2506.17285#0",
+      "2509.16895#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2506.17285#0",
+        "title": "A Framework for Generating Conversational Recommendation Datasets from Behavioral Interactions",
+        "url": "https://arxiv.org/abs/2506.17285",
+        "rrf_score": 0.03252,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2509.10397#0",
+        "title": "RecoWorld: Building Simulated Environments for Agentic Recommender Systems",
+        "url": "https://arxiv.org/abs/2509.10397",
+        "rrf_score": 0.0315,
+        "cited": false
+      },
+      {
+        "n": 3,
+        "chunk_id": "2502.10050#0",
+        "title": "A Survey on LLM-powered Agents for Recommender Systems",
+        "url": "https://arxiv.org/abs/2502.10050",
+        "rrf_score": 0.03028,
+        "cited": false
+      },
+      {
+        "n": 4,
+        "chunk_id": "2510.05598#0",
+        "title": "AgentDR: Dynamic Recommendation with Implicit Item-Item Relations via LLM-based Agents",
+        "url": "https://arxiv.org/abs/2510.05598",
+        "rrf_score": 0.02908,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2509.16895#0",
+        "title": "Temporal-Aware User Behaviour Simulation with Large Language Models for Recommender Systems",
+        "url": "https://arxiv.org/abs/2509.16895",
+        "rrf_score": 0.02879,
+        "cited": true
+      }
+    ],
+    "model_calls": 2,
+    "notes": [
+      "attempt 1: no text besides the citations"
+    ],
+    "best_dense_similarity": 0.882,
+    "seconds": {
+      "retrieval": 0.04,
+      "generation": 2.63
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1592,
+        "answer_tokens": 4,
+        "seconds": 0.1
+      },
+      {
+        "prompt_tokens": 1656,
+        "answer_tokens": 117,
+        "seconds": 2.5
+      }
+    ],
+    "relevant_chunk_id": "2506.17285#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "How much does jointly encoding user history and dialog context improve Hit@1 on Yelp conversations?",
+    "status": "answered",
+    "answer": "[1] Jointly encoding user history and dialog context achieves a 10.9% improvement in Hit@1 on Yelp over the strongest baseline.",
+    "cited_chunk_ids": [
+      "2506.17285#1"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2506.17285#1",
+        "title": "A Framework for Generating Conversational Recommendation Datasets from Behavioral Interactions",
+        "url": "https://arxiv.org/abs/2506.17285",
+        "rrf_score": 0.03279,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2509.19700#0",
+        "title": "Learning Contextual Retrieval for Robust Conversational Search",
+        "url": "https://arxiv.org/abs/2509.19700",
+        "rrf_score": 0.03126,
+        "cited": false
+      },
+      {
+        "n": 3,
+        "chunk_id": "2509.19742#0",
+        "title": "HiCoLoRA: Addressing Context-Prompt Misalignment via Hierarchical Collaborative LoRA for Zero-Shot DST",
+        "url": "https://arxiv.org/abs/2509.19742",
+        "rrf_score": 0.02707,
+        "cited": false
+      },
+      {
+        "n": 4,
+        "chunk_id": "2502.19178#0",
+        "title": "UQABench: Evaluating User Embedding for Prompting LLMs in Personalized Question Answering",
+        "url": "https://arxiv.org/abs/2502.19178",
+        "rrf_score": 0.01613,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2506.17285#0",
+        "title": "A Framework for Generating Conversational Recommendation Datasets from Behavioral Interactions",
+        "url": "https://arxiv.org/abs/2506.17285",
+        "rrf_score": 0.01613,
+        "cited": false
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.811,
+    "seconds": {
+      "retrieval": 0.04,
+      "generation": 0.66
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1516,
+        "answer_tokens": 32,
+        "seconds": 0.7
+      }
+    ],
+    "relevant_chunk_id": "2506.17285#1",
+    "relevant_cited": true
+  },
+  {
+    "query": "Does combining BM25 and dense retrieval with reciprocal rank fusion reduce LLM hallucinations?",
+    "status": "answered",
+    "answer": "[1] Combining BM25 (sparse retrieval) and dense retrieval with reciprocal rank fusion (RRF) can reduce LLM hallucinations by improving relevance scores, as shown in [1]. However, the effectiveness of this combination in reducing LLM hallucinations is not explicitly stated. [2] Introduces Hyper-RAG, which outperforms direct LLM use and existing methods like Graph RAG and Light RAG, suggesting it may reduce hallucinations, but this is not directly related to BM25 and dense retrieval fusion. There is no direct evidence in the given sources that conclusively states combining BM25 and dense retrieval with RRF specifically reduces LLM hallucinations.",
+    "cited_chunk_ids": [
+      "2504.05324#0",
+      "2504.08758#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2504.05324#0",
+        "title": "Hybrid Retrieval for Hallucination Mitigation in Large Language Models: A Comparative Analysis",
+        "url": "https://arxiv.org/abs/2504.05324",
+        "rrf_score": 0.03279,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2504.08758#0",
+        "title": "Hyper-RAG: Combating LLM Hallucinations using Hypergraph-Driven Retrieval-Augmented Generation",
+        "url": "https://arxiv.org/abs/2504.08758",
+        "rrf_score": 0.01613,
+        "cited": true
+      },
+      {
+        "n": 3,
+        "chunk_id": "2506.22141#0",
+        "title": "DAPFAM: A Domain-Aware Family-level Dataset to benchmark cross domain patent retrieval",
+        "url": "https://arxiv.org/abs/2506.22141",
+        "rrf_score": 0.01613,
+        "cited": false
+      },
+      {
+        "n": 4,
+        "chunk_id": "2503.01670#0",
+        "title": "Evaluating LLMs' Assessment of Mixed-Context Hallucination Through the Lens of Summarization",
+        "url": "https://arxiv.org/abs/2503.01670",
+        "rrf_score": 0.01587,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2507.03761#0",
+        "title": "Ranking-based Fusion Algorithms for Extreme Multi-label Text Classification (XMTC)",
+        "url": "https://arxiv.org/abs/2507.03761",
+        "rrf_score": 0.01587,
+        "cited": false
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.846,
+    "seconds": {
+      "retrieval": 0.04,
+      "generation": 2.66
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1686,
+        "answer_tokens": 141,
+        "seconds": 2.7
+      }
+    ],
+    "relevant_chunk_id": "2504.05324#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "Benchmark of approximate nearest neighbor indexes on modern embedding datasets with out-of-distribution queries",
+    "status": "answered",
+    "answer": "[1] [2] [3] [4] [5] The corpus contains benchmarks of approximate nearest neighbor indexes on modern embedding datasets with out-of-distribution queries, as evidenced by [1] which introduces VIBE, an open-source framework for benchmarking ANN algorithms with out-of-distribution datasets, and [2] which introduces the arxiv-for-fanns dataset of transformer-based embedding vectors for arXiv papers, including out-of-distribution queries. [3] discusses CleANN, a system for full dynamism in graph-based approximate nearest neighbor search, and [4] introduces GATE, a module for adaptive awareness in graph-based ANNS. [5] presents lossless compression of vector IDs for approximate nearest neighbor search, which is relevant for handling out-of-distribution queries efficiently.",
+    "cited_chunk_ids": [
+      "2505.17810#0",
+      "2507.21989#0",
+      "2507.19802#0",
+      "2506.15986#0",
+      "2501.10479#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2505.17810#0",
+        "title": "VIBE: Vector Index Benchmark for Embeddings",
+        "url": "https://arxiv.org/abs/2505.17810",
+        "rrf_score": 0.03252,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2507.21989#0",
+        "title": "Benchmarking Filtered Approximate Nearest Neighbor Search Algorithms on Transformer-based Embedding Vectors",
+        "url": "https://arxiv.org/abs/2507.21989",
+        "rrf_score": 0.03178,
+        "cited": true
+      },
+      {
+        "n": 3,
+        "chunk_id": "2507.19802#0",
+        "title": "CleANN: Efficient Full Dynamism in Graph-based Approximate Nearest Neighbor Search",
+        "url": "https://arxiv.org/abs/2507.19802",
+        "rrf_score": 0.0315,
+        "cited": true
+      },
+      {
+        "n": 4,
+        "chunk_id": "2506.15986#0",
+        "title": "Empowering Graph-based Approximate Nearest Neighbor Search with Adaptive Awareness Capabilities",
+        "url": "https://arxiv.org/abs/2506.15986",
+        "rrf_score": 0.0303,
+        "cited": true
+      },
+      {
+        "n": 5,
+        "chunk_id": "2501.10479#0",
+        "title": "Lossless Compression of Vector IDs for Approximate Nearest Neighbor Search",
+        "url": "https://arxiv.org/abs/2501.10479",
+        "rrf_score": 0.02914,
+        "cited": true
+      }
+    ],
+    "model_calls": 1,
+    "notes": [],
+    "best_dense_similarity": 0.882,
+    "seconds": {
+      "retrieval": 0.04,
+      "generation": 3.06
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1646,
+        "answer_tokens": 163,
+        "seconds": 3.1
+      }
+    ],
+    "relevant_chunk_id": "2505.17810#0",
+    "relevant_cited": true
+  },
+  {
+    "query": "Improving citation quality of RAG answers by verifying claims with an NLI model",
+    "status": "answered",
+    "answer": "[1] proposes VeriCite, a framework that uses a Natural Language Inference (NLI) model to verify the claims generated by Retrieval-Augmented Generation (RAG) systems. This method helps ensure that the citations in RAG answers are accurate and reliable. [5] introduces CiteEval, a citation evaluation framework that uses principles-driven methods to assess citation quality, aiming to provide a more comprehensive and accurate evaluation compared to traditional NLI-based approaches. Both approaches contribute to improving the reliability of citations in RAG-generated answers.",
+    "cited_chunk_ids": [
+      "2510.11394#0",
+      "2506.01829#0"
+    ],
+    "sources": [
+      {
+        "n": 1,
+        "chunk_id": "2510.11394#0",
+        "title": "VeriCite: Towards Reliable Citations in Retrieval-Augmented Generation via Rigorous Verification",
+        "url": "https://arxiv.org/abs/2510.11394",
+        "rrf_score": 0.03279,
+        "cited": true
+      },
+      {
+        "n": 2,
+        "chunk_id": "2502.13719#0",
+        "title": "TrustRAG: An Information Assistant with Retrieval Augmented Generation",
+        "url": "https://arxiv.org/abs/2502.13719",
+        "rrf_score": 0.03102,
+        "cited": false
+      },
+      {
+        "n": 3,
+        "chunk_id": "2504.15629#0",
+        "title": "CiteFix: Enhancing RAG Accuracy Through Post-Processing Citation Correction",
+        "url": "https://arxiv.org/abs/2504.15629",
+        "rrf_score": 0.03062,
+        "cited": false
+      },
+      {
+        "n": 4,
+        "chunk_id": "2506.20978#0",
+        "title": "Response Quality Assessment for Retrieval-Augmented Generation via Conditional Conformal Factuality",
+        "url": "https://arxiv.org/abs/2506.20978",
+        "rrf_score": 0.03041,
+        "cited": false
+      },
+      {
+        "n": 5,
+        "chunk_id": "2506.01829#0",
+        "title": "CiteEval: Principle-Driven Citation Evaluation for Source Attribution",
+        "url": "https://arxiv.org/abs/2506.01829",
+        "rrf_score": 0.03012,
+        "cited": true
+      }
+    ],
+    "model_calls": 2,
+    "notes": [
+      "attempt 1: no text besides the citations"
+    ],
+    "best_dense_similarity": 0.893,
+    "seconds": {
+      "retrieval": 0.04,
+      "generation": 2.55
+    },
+    "model_calls_stats": [
+      {
+        "prompt_tokens": 1689,
+        "answer_tokens": 4,
+        "seconds": 0.1
+      },
+      {
+        "prompt_tokens": 1753,
+        "answer_tokens": 111,
+        "seconds": 2.4
+      }
+    ],
+    "relevant_chunk_id": "2510.11394#0",
+    "relevant_cited": true
+  }
+]

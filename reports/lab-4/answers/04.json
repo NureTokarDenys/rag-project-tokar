@@ -1,0 +1,65 @@
+{
+  "query": "What score does the BM25-aware LLM reranker reach on BRIGHT and R2MED with DeepSeek-R1?",
+  "status": "answered",
+  "answer": "[1] [2] InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking. With Deepseek-R1, InsertRank achieves a score of 37.5 on the BRIGHT benchmark and 51.1 on the R2MED benchmark, surpassing previous methods.",
+  "cited_chunk_ids": [
+    "2506.14086#1",
+    "2506.14086#0"
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "chunk_id": "2506.14086#1",
+      "title": "InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking",
+      "url": "https://arxiv.org/abs/2506.14086",
+      "rrf_score": 0.03279,
+      "cited": true
+    },
+    {
+      "n": 2,
+      "chunk_id": "2506.14086#0",
+      "title": "InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking",
+      "url": "https://arxiv.org/abs/2506.14086",
+      "rrf_score": 0.03226,
+      "cited": true
+    },
+    {
+      "n": 3,
+      "chunk_id": "2509.02558#0",
+      "title": "Lighting the Way for BRIGHT: Reproducible Baselines with Anserini, Pyserini, and RankLLM",
+      "url": "https://arxiv.org/abs/2509.02558",
+      "rrf_score": 0.03175,
+      "cited": false
+    },
+    {
+      "n": 4,
+      "chunk_id": "2509.06544#1",
+      "title": "Reason to Retrieve: Enhancing Query Understanding through Decomposition and Interpretation",
+      "url": "https://arxiv.org/abs/2509.06544",
+      "rrf_score": 0.03101,
+      "cited": false
+    },
+    {
+      "n": 5,
+      "chunk_id": "2502.18418#0",
+      "title": "Rank1: Test-Time Compute for Reranking in Information Retrieval",
+      "url": "https://arxiv.org/abs/2502.18418",
+      "rrf_score": 0.02838,
+      "cited": false
+    }
+  ],
+  "model_calls": 1,
+  "notes": [],
+  "best_dense_similarity": 0.779,
+  "seconds": {
+    "retrieval": 0.12,
+    "generation": 9.52
+  },
+  "model_calls_stats": [
+    {
+      "prompt_tokens": 1328,
+      "answer_tokens": 68,
+      "seconds": 7.5
+    }
+  ]
+}

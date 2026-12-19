@@ -1,0 +1,163 @@
+== evaluation set: 22 queries, rank of the relevant chunk in the top-50
+hybrid = RRF(k=60) of the top-20 dense and top-20 BM25 chunks
+
+                                   R@1   R@3   R@5   R@10  R@20  MRR
+dense (bge-small-en-v1.5)          0.68  0.86  0.91  0.95  1.00  0.792
+BM25 (k1=1.5, b=0.75)              0.91  0.95  1.00  1.00  1.00  0.943
+hybrid (RRF)                       0.86  1.00  1.00  1.00  1.00  0.924
+
+id   dense  bm25 hybrid  query
+q01      2     1      1  Can an LLM such as GPT-4o replace human assessors when judging whe
+q02      4     1      1  LLM reranker that is given the BM25 score of every candidate docum
+q03      1     1      1  What score does the BM25-aware LLM reranker reach on BRIGHT and R2
+q04      1     1      1  Do gains of hypothetical-document query expansion come from the LL
+q05      1     2      1  When does query expansion with a language model hurt retrieval, fo
+q06      1     1      1  How to make XTR-style multi-vector retrieval faster than the PLAID
+q07      1     1      1  Splitting source code into chunks along syntax tree nodes for code
+q08      8     4      2  A model that removes irrelevant sentences from retrieved passages 
+q09      1     1      1  Why can grounded AI answers with citations to patients' health que
+q10      1     1      1  Loss function that penalizes recommending popular items in LightGC
+q11      1     1      1  Memory layer for AI agents built on a time-aware knowledge graph, 
+q12     19     1      3  Do embedding models miss relevant information that appears at the 
+q13      1     1      1  Does machine unlearning work for next-basket recommendation and ho
+q14      1     1      1  Generating personalized playlists from a text prompt at a music st
+q15      1     1      1  Does fusing several query performance prediction methods give bett
+q16      2     1      2  How should click models be designed for interfaces with several ho
+q17      1     1      1  Finding the files of a repository relevant to a bug report using c
+q18      2     1      1  LLM agents simulate recommendation dialogs grounded in real user r
+q19      1     1      1  How much does jointly encoding user history and dialog context imp
+q20      1     1      1  Does combining BM25 and dense retrieval with reciprocal rank fusio
+q21      2     1      1  Benchmark of approximate nearest neighbor indexes on modern embedd
+q22      1     1      1  Improving citation quality of RAG answers by verifying claims with
+
+== fusion parameters: candidates from each retriever x RRF constant k
+                                   R@1   R@3   R@5   R@10  R@20  MRR
+candidates 5   k 10                0.86  0.95  0.95  1.00  1.00  0.908
+candidates 5   k 60                0.86  0.95  0.95  1.00  1.00  0.908
+candidates 5   k 100               0.86  0.95  0.95  1.00  1.00  0.908
+candidates 10  k 10                0.86  1.00  1.00  1.00  1.00  0.924
+candidates 10  k 60                0.86  1.00  1.00  1.00  1.00  0.924
+candidates 10  k 100               0.86  1.00  1.00  1.00  1.00  0.924
+candidates 20  k 10                0.86  1.00  1.00  1.00  1.00  0.932
+candidates 20  k 60                0.86  1.00  1.00  1.00  1.00  0.924
+candidates 20  k 100               0.86  1.00  1.00  1.00  1.00  0.924
+candidates 50  k 10                0.86  1.00  1.00  1.00  1.00  0.932
+candidates 50  k 60                0.86  1.00  1.00  1.00  1.00  0.924
+candidates 50  k 100               0.86  1.00  1.00  1.00  1.00  0.924
+
+== refusal threshold: cosine similarity of the best dense match
+evaluation queries:  min 0.688, median 0.850, max 0.893
+off-topic 0.644  What are the symptoms of the flu?
+off-topic 0.617  Best exercises for lower back pain
+off-topic 0.594  Explain the rules of chess castling
+off-topic 0.592  Who won the football World Cup in 2022?
+off-topic 0.563  Recipe for pistachio ice cream
+off-topic 0.558  What is the capital of Australia?
+off-topic 0.536  How to change a flat tire on a bicycle?
+off-topic 0.507  How do I bake sourdough bread at home?
+threshold in config: 0.6
+
+== Which papers combine BM25 with dense retrieval, and how do they fuse the results?
+   dense and BM25 top-5 share 1 chunks
+   dense:
+     1.   0.754  2502.06252#1   CliniQ: A Multi-faceted Benchmark for Electronic Health 
+     2.   0.746  2510.09557#0   Doc2Query++: Topic-Coverage based Document Expansion and
+     3.   0.745  2503.17507#0   Dense Passage Retrieval in Conversational Search
+     4.   0.738  2507.10057#0   Chain of Retrieval: Multi-Aspect Iterative Search Expans
+     5.   0.736  2511.21121#1   Beyond Patch Aggregation: 3-Pass Pyramid Indexing for Vi
+   bm25:
+     1.  14.349  2505.23250#0   Deep Retrieval at CheckThat! 2025: Identifying Scientifi
+     2.  14.183  2503.17507#0   Dense Passage Retrieval in Conversational Search
+     3.  13.195  2506.12895#1   Assessing the Performance Gap Between Lexical and Semant
+     4.  13.154  2512.12760#0   Intelligent Scientific Literature Explorer using Machine
+     5.  12.963  2504.05324#0   Hybrid Retrieval for Hallucination Mitigation in Large L
+   hybrid:
+     1.   0.032  2503.17507#0   Dense Passage Retrieval in Conversational Search
+     2.   0.031  2505.23250#0   Deep Retrieval at CheckThat! 2025: Identifying Scientifi
+     3.   0.031  2502.06252#1   CliniQ: A Multi-faceted Benchmark for Electronic Health 
+     4.   0.030  2506.12895#1   Assessing the Performance Gap Between Lexical and Semant
+     5.   0.027  2502.12974#0   Learning Refined Document Representations for Dense Retr
+
+== How are large language models used as rerankers?
+   dense and BM25 top-5 share 2 chunks
+   dense:
+     1.   0.823  2508.16757#0   How Good are LLM-based Rerankers? An Empirical Analysis 
+     2.   0.822  2509.14749#0   Evaluating Large Language Models for Cross-Lingual Retri
+     3.   0.819  2504.07439#0   LLM4Ranking: An Easy-to-use Framework of Utilizing Large
+     4.   0.818  2512.03439#0   LLM as Explainable Re-Ranker for Recommendation System
+     5.   0.813  2507.21117#0   A Comprehensive Review on Harnessing Large Language Mode
+   bm25:
+     1.  13.548  2503.06034#0   Rank-R1: Enhancing Reasoning in LLM-based Document Reran
+     2.  12.914  2507.08336#0   Distillation versus Contrastive Learning: How to Train Y
+     3.  12.577  2508.16757#0   How Good are LLM-based Rerankers? An Empirical Analysis 
+     4.  12.353  2509.14749#0   Evaluating Large Language Models for Cross-Lingual Retri
+     5.  12.146  2509.07163#0   Beyond Sequential Reranking: Reranker-Guided Search Impr
+   hybrid:
+     1.   0.032  2508.16757#0   How Good are LLM-based Rerankers? An Empirical Analysis 
+     2.   0.032  2509.14749#0   Evaluating Large Language Models for Cross-Lingual Retri
+     3.   0.030  2505.15394#0   Reranking with Compressed Document Representation
+     4.   0.028  2505.14432#0   Rank-K: Test-Time Reasoning for Listwise Reranking
+     5.   0.028  2509.11353#0   Do Large Language Models Favor Recent Content? A Study o
+
+== ColBERT PLAID late interaction
+   dense and BM25 top-5 share 2 chunks
+   dense:
+     1.   0.660  2504.20083#0   A model and package for German ColBERT
+     2.   0.640  2511.00444#0   LIR: The First Workshop on Late Interaction and Multi Ve
+     3.   0.599  2507.22917#0   Reading Between the Timelines: RAG for Answering Diachro
+     4.   0.595  2504.14903#0   ColBERT-serve: Efficient Multi-Stage Memory-Mapped Scori
+     5.   0.593  2510.13590#1   RAG Meets Temporal Graphs: Time-Sensitive Modeling and R
+   bm25:
+     1.  22.098  2511.16528#0   TurkColBERT: A Benchmark of Dense and Late-Interaction M
+     2.  20.361  2504.20083#0   A model and package for German ColBERT
+     3.  19.748  2503.19009#0   Video-ColBERT: Contextualized Late Interaction for Text-
+     4.  19.035  2504.14903#0   ColBERT-serve: Efficient Multi-Stage Memory-Mapped Scori
+     5.  18.106  2509.25085#0   jina-reranker-v3: Last but Not Late Interaction for List
+   hybrid:
+     1.   0.033  2504.20083#0   A model and package for German ColBERT
+     2.   0.031  2504.14903#0   ColBERT-serve: Efficient Multi-Stage Memory-Mapped Scori
+     3.   0.031  2503.19009#0   Video-ColBERT: Contextualized Late Interaction for Text-
+     4.   0.030  2511.00444#0   LIR: The First Workshop on Late Interaction and Multi Ve
+     5.   0.030  2509.25085#0   jina-reranker-v3: Last but Not Late Interaction for List
+
+== What datasets are used to evaluate conversational recommender systems?
+   dense and BM25 top-5 share 1 chunks
+   dense:
+     1.   0.822  2505.11933#0   Conversational Recommendation System using NLP and Senti
+     2.   0.821  2512.04588#0   UserSimCRS v2: Simulation-Based Evaluation for Conversat
+     3.   0.814  2507.00479#0   On Mitigating Data Sparsity in Conversational Recommende
+     4.   0.813  2501.09493#0   Evaluating Conversational Recommender Systems via Large 
+     5.   0.812  2501.07294#0   Dataset-Agnostic Recommender Systems
+   bm25:
+     1.  13.659  2506.20291#0   A Literature Review on Simulation in Conversational Reco
+     2.  11.626  2503.00999#0   Federated Conversational Recommender System
+     3.  11.088  2504.17427#0   Beyond Whole Dialogue Modeling: Contextual Disentangleme
+     4.  10.769  2501.09493#0   Evaluating Conversational Recommender Systems via Large 
+     5.  10.483  2504.13655#0   Multi-Type Context-Aware Conversational Recommender Syst
+   hybrid:
+     1.   0.031  2501.09493#0   Evaluating Conversational Recommender Systems via Large 
+     2.   0.031  2512.04588#0   UserSimCRS v2: Simulation-Based Evaluation for Conversat
+     3.   0.030  2506.20291#0   A Literature Review on Simulation in Conversational Reco
+     4.   0.029  2505.11933#0   Conversational Recommendation System using NLP and Senti
+     5.   0.029  2504.15476#0   An Empirical Study on Zero-Data Bootstrapping for Conver
+
+== How do I bake sourdough bread at home?
+   dense and BM25 top-5 share 0 chunks
+   dense:
+     1.   0.507  2504.18727#0   World Food Atlas Project
+     2.   0.489  2507.21934#0   Culinary Crossroads: A RAG Framework for Enhancing Diver
+     3.   0.483  2503.01362#0   Streaming Piano Transcription Based on Consistent Onset 
+     4.   0.473  2507.21934#1   Culinary Crossroads: A RAG Framework for Enhancing Diver
+     5.   0.470  2506.17374#1   From Drawings to Decisions: A Hybrid Vision-Language Fra
+   bm25:
+     1.  10.399  2505.15042#0   GitHub Repository Complexity Leads to Diminished Web Arc
+     2.   8.927  2507.14758#1   GRACE: Generative Recommendation via Journey-Aware Spars
+     3.   8.708  2505.15042#1   GitHub Repository Complexity Leads to Diminished Web Arc
+     4.   8.682  2509.05460#0   Calibrated Recommendations with Contextual Bandits
+     5.   8.253  2506.23060#1   Synergizing Implicit and Explicit User Interests: A Mult
+   hybrid:
+     1.   0.031  2504.18727#0   World Food Atlas Project
+     2.   0.016  2505.15042#0   GitHub Repository Complexity Leads to Diminished Web Arc
+     3.   0.016  2507.21934#0   Culinary Crossroads: A RAG Framework for Enhancing Diver
+     4.   0.016  2507.14758#1   GRACE: Generative Recommendation via Journey-Aware Spars
+     5.   0.016  2503.01362#0   Streaming Piano Transcription Based on Consistent Onset 

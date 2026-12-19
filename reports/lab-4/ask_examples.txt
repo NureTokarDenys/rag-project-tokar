@@ -1,0 +1,145 @@
+$ python src/ask.py "What approaches are proposed for evaluating RAG systems without human annotations?" --json reports/lab-4/answers/01.json
+query: What approaches are proposed for evaluating RAG systems without human annotations?
+status: answered, model calls: 1, retrieval 0.1 s, generation 13.9 s
+
+[1] [3] [5] The proposed approaches for evaluating RAG systems without human annotations include
+leveraging large language models (LLMs) for annotation of document utility in [5], using LLMs to
+generate relevance feedback for evaluation in [3], and employing LLMs to maximize the summed
+marginal likelihood of multiple positive samples per query in [5].
+
+sources (* = cited):
+ *[1] 2504.20119#0   https://arxiv.org/abs/2504.20119
+      Can LLMs Be Trusted for Evaluating RAG Systems? A Survey of Methods and Datasets
+  [2] 2501.03995#0   https://arxiv.org/abs/2501.03995
+      RAG-Check: Evaluating Multimodal Retrieval Augmented Generation Performance
+ *[3] 2508.05512#0   https://arxiv.org/abs/2508.05512
+      RankArena: A Unified Platform for Evaluating Retrieval, Reranking and RAG with Human 
+  [4] 2504.01281#1   https://arxiv.org/abs/2504.01281
+      Scaling Test-Time Inference with Policy-Optimized, Dynamic Retrieval-Augmented Genera
+ *[5] 2504.05220#0   https://arxiv.org/abs/2504.05220
+      Utility-Focused LLM Annotation for Retrieval and Retrieval-Augmented Generation
+
+$ python src/ask.py "Which papers combine BM25 with dense retrieval, and how do they fuse the results?" --json reports/lab-4/answers/02.json
+query: Which papers combine BM25 with dense retrieval, and how do they fuse the results?
+status: answered, model calls: 1, retrieval 0.1 s, generation 10.3 s
+
+[1] [3] [5] combine BM25 with dense retrieval. [1] uses BM25 for initial keyword matching and then
+combines it with dense retrieval using a vector store and a fine-tuned model. [3] uses BM25 as a
+baseline and combines it with dense retrievers for EHR retrieval. [5] combines BM25 with a novel
+approach called Deliberate Thinking based Dense Retriever (Debater), which iteratively refines
+document embeddings through a continuous chain-of-thought mechanism.
+
+sources (* = cited):
+ *[1] 2503.17507#0   https://arxiv.org/abs/2503.17507
+      Dense Passage Retrieval in Conversational Search
+  [2] 2505.23250#0   https://arxiv.org/abs/2505.23250
+      Deep Retrieval at CheckThat! 2025: Identifying Scientific Papers from Implicit Social
+ *[3] 2502.06252#1   https://arxiv.org/abs/2502.06252
+      CliniQ: A Multi-faceted Benchmark for Electronic Health Record Retrieval with Semanti
+  [4] 2506.12895#1   https://arxiv.org/abs/2506.12895
+      Assessing the Performance Gap Between Lexical and Semantic Models for Information Ret
+ *[5] 2502.12974#0   https://arxiv.org/abs/2502.12974
+      Learning Refined Document Representations for Dense Retrieval via Deliberate Thinking
+
+$ python src/ask.py "How are large language models used as rerankers?" --json reports/lab-4/answers/03.json
+query: How are large language models used as rerankers?
+status: answered, model calls: 1, retrieval 0.1 s, generation 12.2 s
+
+Large language models (LLMs) are used as rerankers in information retrieval tasks by refining the
+output of a first-stage retriever. They are particularly effective in listwise reranking, where they
+can provide test-time scalability to serve hard queries [4]. Additionally, LLMs can be used in
+cross-lingual retrieval (CLIR) by serving as the first-stage retriever, with multilingual bi-
+encoders showing comparable performance to LLM-based rerankers [2]. They can also be compressed into
+fixed-size embedding representations to reduce computational cost, making them more efficient for
+long documents [3]. Furthermore, LLMs can be adapted to favor recent content, which can be
+beneficial in certain contexts [5].
+
+sources (* = cited):
+  [1] 2508.16757#0   https://arxiv.org/abs/2508.16757
+      How Good are LLM-based Rerankers? An Empirical Analysis of State-of-the-Art Reranking
+ *[2] 2509.14749#0   https://arxiv.org/abs/2509.14749
+      Evaluating Large Language Models for Cross-Lingual Retrieval
+ *[3] 2505.15394#0   https://arxiv.org/abs/2505.15394
+      Reranking with Compressed Document Representation
+ *[4] 2505.14432#0   https://arxiv.org/abs/2505.14432
+      Rank-K: Test-Time Reasoning for Listwise Reranking
+ *[5] 2509.11353#0   https://arxiv.org/abs/2509.11353
+      Do Large Language Models Favor Recent Content? A Study on Recency Bias in LLM-Based R
+
+$ python src/ask.py "What score does the BM25-aware LLM reranker reach on BRIGHT and R2MED with DeepSeek-R1?" --json reports/lab-4/answers/04.json
+query: What score does the BM25-aware LLM reranker reach on BRIGHT and R2MED with DeepSeek-R1?
+status: answered, model calls: 1, retrieval 0.1 s, generation 9.5 s
+
+[1] [2] InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking. With
+Deepseek-R1, InsertRank achieves a score of 37.5 on the BRIGHT benchmark and 51.1 on the R2MED
+benchmark, surpassing previous methods.
+
+sources (* = cited):
+ *[1] 2506.14086#1   https://arxiv.org/abs/2506.14086
+      InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking
+ *[2] 2506.14086#0   https://arxiv.org/abs/2506.14086
+      InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking
+  [3] 2509.02558#0   https://arxiv.org/abs/2509.02558
+      Lighting the Way for BRIGHT: Reproducible Baselines with Anserini, Pyserini, and Rank
+  [4] 2509.06544#1   https://arxiv.org/abs/2509.06544
+      Reason to Retrieve: Enhancing Query Understanding through Decomposition and Interpret
+  [5] 2502.18418#0   https://arxiv.org/abs/2502.18418
+      Rank1: Test-Time Compute for Reranking in Information Retrieval
+
+$ python src/ask.py "What is the original BM25 formula proposed by Robertson in 1994?" --json reports/lab-4/answers/05.json
+query: What is the original BM25 formula proposed by Robertson in 1994?
+status: refused, model calls: 1, retrieval 0.1 s, generation 7.9 s
+
+The corpus does not contain enough information to answer.
+
+sources (* = cited):
+  [1] 2512.09874#0   https://arxiv.org/abs/2512.09874
+      Benchmarking Document Parsers on Mathematical Formula Extraction from PDFs
+  [2] 2506.12895#1   https://arxiv.org/abs/2506.12895
+      Assessing the Performance Gap Between Lexical and Semantic Models for Information Ret
+  [3] 2508.04162#0   https://arxiv.org/abs/2508.04162
+      SSEmb: A Joint Structural and Semantic Embedding Framework for Mathematical Formula R
+  [4] 2502.02854#1   https://arxiv.org/abs/2502.02854
+      TD3: Tucker Decomposition Based Dataset Distillation Method for Sequential Recommenda
+  [5] 2601.00097#1   https://arxiv.org/abs/2601.00097
+      The Agentic Leash: Extracting Causal Feedback Fuzzy Cognitive Maps with LLMs
+note: the model found no answer in the sources
+
+$ python src/ask.py "What are the symptoms of the flu?" --json reports/lab-4/answers/06.json
+query: What are the symptoms of the flu?
+status: refused, model calls: 1, retrieval 0.1 s, generation 8.6 s
+
+The corpus does not contain enough information to answer.
+
+sources (* = cited):
+  [1] 2512.00768#1   https://arxiv.org/abs/2512.00768
+      Text Mining Analysis of Symptom Patterns in Medical Chatbot Conversations
+  [2] 2503.21162#0   https://arxiv.org/abs/2503.21162
+      Network Density Analysis of Health Seeking Behavior in Metro Manila: A Retrospective 
+  [3] 2512.00768#0   https://arxiv.org/abs/2512.00768
+      Text Mining Analysis of Symptom Patterns in Medical Chatbot Conversations
+  [4] 2503.21162#1   https://arxiv.org/abs/2503.21162
+      Network Density Analysis of Health Seeking Behavior in Metro Manila: A Retrospective 
+  [5] 2511.18645#0   https://arxiv.org/abs/2511.18645
+      A Recommender System Based on Binary Matrix Representations for Cognitive Disorders
+note: the model found no answer in the sources
+
+$ python src/ask.py "How do I bake sourdough bread at home?" --json reports/lab-4/answers/07.json
+query: How do I bake sourdough bread at home?
+status: refused, model calls: 0, retrieval 0.1 s, generation 0.0 s
+
+The corpus does not contain enough information to answer.
+
+sources (* = cited):
+  [1] 2504.18727#0   https://arxiv.org/abs/2504.18727
+      World Food Atlas Project
+  [2] 2505.15042#0   https://arxiv.org/abs/2505.15042
+      GitHub Repository Complexity Leads to Diminished Web Archive Availability
+  [3] 2507.21934#0   https://arxiv.org/abs/2507.21934
+      Culinary Crossroads: A RAG Framework for Enhancing Diversity in Cross-Cultural Recipe
+  [4] 2507.14758#1   https://arxiv.org/abs/2507.14758
+      GRACE: Generative Recommendation via Journey-Aware Sparse Attention on Chain-of-Thoug
+  [5] 2503.01362#0   https://arxiv.org/abs/2503.01362
+      Streaming Piano Transcription Based on Consistent Onset and Offset Decoding with Sust
+note: best dense similarity 0.507 < 0.6
+

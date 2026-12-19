@@ -41,7 +41,11 @@ ef_search = 200                      # 100 is enough for top-10, deeper lists ne
 [retrieval]                          # (labs 3-4)
 top_k = 5
 bm25 = true                          # sparse search with rank_bm25
+bm25_k1 = 1.5                        # rank_bm25 defaults
+bm25_b = 0.75
+candidates = 20                      # top of each retriever that goes into the fusion (lab 4)
 rrf_k = 60                           # Reciprocal Rank Fusion constant
+min_similarity = 0.6                 # refuse without the model if the best dense match is lower (lab 4)
 
 [evaluation]
 eval_set = "tests/eval-set.jsonl"
@@ -54,3 +58,6 @@ host = "http://localhost:11434"
 temperature = 0.0
 context_chunks = 5                   # (lab 4) 3-5 chunks go into the prompt
 num_predict = 512
+num_ctx = 4096                       # prompt with 5 chunks is about 2000 tokens
+seed = 42
+max_retries = 1                      # one more attempt if the citations break the contract

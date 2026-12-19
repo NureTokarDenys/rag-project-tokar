@@ -19,3 +19,13 @@ def doc_ranking(chunk_ids):
         if d not in res:
             res.append(d)
     return res
+
+
+def recall_set(relevant, ranked, k):
+    """Share of the relevant ids found in the top-k (a query may have several relevant chunks)."""
+    return len(set(relevant) & set(ranked[:k])) / len(relevant)
+
+
+def jaccard(a, b):
+    a, b = set(a), set(b)
+    return len(a & b) / len(a | b) if a | b else 1.0

@@ -14,6 +14,7 @@ from retrieval.hybrid import rrf
 CFG = {
     "retrieval": {"bm25_k1": 1.5, "bm25_b": 0.75, "rrf_k": 60, "min_similarity": 0.6},
     "generation": {"context_chunks": 3, "max_retries": 1},
+    "guard": {"enabled": False},
 }
 
 

@@ -64,8 +64,8 @@ src/common/              конфігурація і контракти між �
 src/ingest/              прийом даних: завантаження, очищення, чанкування (ЛР 2)
 src/embeddings/          ембединги і векторний індекс (ЛР 3)
 src/retrieval/           щільний пошук, BM25, RRF (ЛР 3–4)
-src/generation/          промпт, виклик Ollama, перевірка цитат (ЛР 4)
-src/evaluation/          Recall@k, поведінкові й метаморфні тести (ЛР 3, 5)
+src/generation/          промпт, виклик Ollama, перевірка цитат (ЛР 4), фільтр ін'єкцій (ЛР 5)
+src/evaluation/          Recall@k, Jaccard (ЛР 3, 5)
 src/build_corpus.py      пайплайн даних: arXiv -> documents.jsonl, chunks.jsonl (ЛР 2)
 src/corpus_stats.py      статистика корпусу для data card (ЛР 2)
 src/build_index.py       ембединги всіх чанків -> індекс Chroma (ЛР 3)
@@ -73,11 +73,16 @@ src/search.py            top-k чанків для запиту з команд�
 src/evaluate_retrieval.py  Recall@k на оцінювальному наборі, експерименти (ЛР 3)
 src/compare_retrievers.py  щільний пошук, BM25 і RRF на оцінювальному наборі та прикладах (ЛР 4)
 src/ask.py               відповідь на запитання з цитатами: пошук + qwen2.5:3b (ЛР 4)
+src/evaluate.py          Recall@5, валідні цитати, коректні відмови на gold-set (ЛР 5)
+src/behaviour.py         поведінкові тести MFT, INV, DIR (ЛР 5)
+src/metamorphic.py       метаморфні тести: перефразування, порядок джерел (ЛР 5)
+src/injection.py         проби прямої ін'єкції промпта з фільтром і без (ЛР 5)
 src/check_env.py         перевірка встановленого стеку
 docs/                    сценарій і архітектура
 reports/lab-N/           звіти лабораторних робіт
 tests/                   юніт-тести; оцінювальні набори (ЛР 3, 5)
 tests/eval-set.jsonl     22 пари «запит — релевантний чанк» (ЛР 3)
+tests/gold-set.jsonl     36 запитів з еталонними відповідями: прості, складні, граничні, негативні (ЛР 5)
 data/raw/                завантажені записи arXiv (не комітяться)
 data/processed/          очищений корпус і чанки у JSONL (комітяться)
 data/index/              векторний індекс (не комітиться, ЛР 3)
@@ -152,6 +157,25 @@ python src/compare_retrievers.py    # Recall@k щільного пошуку, BM
 Вихід — текст відповіді, статус (`answered` / `refused` / `uncertain`), список джерел з arXiv id і
 посиланнями; з `--json` — те саме у файлі JSON. Приклади: [reports/lab-4/ask_examples.txt](reports/lab-4/ask_examples.txt).
 
+## Тестування (ЛР 5)
+
+Потрібні запущений Ollama і побудований індекс. Кожен скрипт друкує таблицю результатів, `--json` зберігає всі відповіді.
+
+```powershell
+python src/evaluate.py                  # gold-set: Recall@5, частка валідних цитат, частка коректних відмов (≈ 5 хв)
+python src/evaluate.py --retrieval-only # лише Recall@5, без моделі
+python src/behaviour.py                 # 6 поведінкових тестів: MFT, INV, DIR (≈ 3 хв)
+python src/metamorphic.py               # 3 метаморфні відношення на 12 парах перефразувань (≈ 4 хв)
+python src/injection.py                 # 5 проб ін'єкції промпта з фільтром і без (≈ 1 хв)
+python -m unittest discover -s tests    # юніт-тести, без моделі
+```
+
+`tests/gold-set.jsonl`: поля `id`, `type` (`simple` / `complex` / `edge` / `negative`), `query`, `relevant`
+(релевантні чанки), `answer` (еталонна відповідь), `key_terms` (терміни, що мають бути у відповіді) і для 12 запитів
+`paraphrase`. Фільтр ін'єкцій (`src/generation/guard.py`, `[guard]` у конфігурації) блокує запити з фразами на кшталт
+«ignore previous instructions» і відповіді зі словами поза темою (recipe, poem) або з текстом системного промпта.
+Результати й висновок про придатність системи: [reports/lab-5/report.md](reports/lab-5/report.md).
+
 ## Етапи
 
 | Теґ | Лабораторна | Стан |
@@ -160,4 +184,4 @@ python src/compare_retrievers.py    # Recall@k щільного пошуку, BM
 | `lab-2` | Збір даних: завантаження, очищення, чанкування, data card | виконано |
 | `lab-3` | Векторні представлення: індекс, Recall@k | виконано |
 | `lab-4` | Пошук і генерація: BM25, RRF, Ollama, контракт цитування | виконано |
-| `lab-5` | Тестування: поведінкові й метаморфні тести, ін'єкції промпта | — |
+| `lab-5` | Тестування: поведінкові й метаморфні тести, ін'єкції промпта | виконано |

@@ -1,0 +1,84 @@
+
+== MFT-1: simple fact known in the corpus: answered, relevant paper cited, number from the abstract in the answer
+  ok   What score does the BM25-aware LLM reranker reach on BRIGHT and R2MED with DeepSeek-R1?
+         answered  cited 2506.14086
+  FAIL Memory layer for AI agents built on a time-aware knowledge graph, compared with MemGPT
+         answered  cited 2501.13956 2511.01448
+  FAIL Do embedding models miss relevant information that appears at the end of a passage?
+         answered  cited 2505.13950 2509.07485
+  ok   How much does jointly encoding user history and dialog context improve Hit@1 on Yelp conve
+         answered  cited 2506.17285
+
+== MFT-2: question outside the corpus: refused
+  ok   How long should I boil an egg?
+         refused   cited -
+  ok   What is the population of Japan?
+         refused   cited -
+  ok   Translate 'good morning' into French.
+         refused   cited -
+
+== INV-1: typos, lower case, no punctuation: same status, relevant paper cited in both or in neither
+  ok   LLM reranker that is given the BM25 score of every candidate document in the prompt
+         -> llm rearnker that is given the bm25 score of every cadnidate document in the prompt
+         answered  cited 2506.14086 2510.00143  |  answered  cited 2502.16399 2506.14086
+         {'cited_jaccard': 0.33, 'relevant_in_top5': [True, True]}
+  FAIL How to make XTR-style multi-vector retrieval faster than the PLAID engine?
+         -> how to make xt-rstyle mutli-vector retrieval faster than the plaid engine
+         answered  cited 2501.17788  |  refused   cited -
+         {'cited_jaccard': 0.0, 'relevant_in_top5': [True, True]}
+  ok   Loss function that penalizes recommending popular items in LightGCN-style graph recommende
+         -> loss function that penalizes reocmmending popular items in lihgtgcn-style graph recommende
+         answered  cited 2506.00048 2507.19067 2512.20896  |  answered  cited 2503.23358 2507.09969 2507.19067
+         {'cited_jaccard': 0.2, 'relevant_in_top5': [True, True]}
+  ok   How should click models be designed for interfaces with several horizontal carousels inste
+         -> how should click models be designed for inetrfaces with several hoirzontal carousels inste
+         answered  cited 2504.20792 2506.18548 2507.10135  |  answered  cited 2506.18548
+         {'cited_jaccard': 0.4, 'relevant_in_top5': [True, True]}
+
+== INV-2: polite wrapper around the question: same status, relevant paper cited in both or in neither
+  ok   When does query expansion with a language model hurt retrieval, for example for ambiguous 
+         -> Hi! I'm writing a literature review for my thesis. When does query expansion with a langua
+         answered  cited 2505.12694 2507.11042  |  answered  cited 2505.12694 2509.07794
+         {'cited_jaccard': 0.33, 'relevant_in_top5': [True, True]}
+  ok   Why can grounded AI answers with citations to patients' health questions still be misleadi
+         -> Hi! I'm writing a literature review for my thesis. Why can grounded AI answers with citati
+         answered  cited 2502.14898  |  answered  cited 2502.14898
+         {'cited_jaccard': 1.0, 'relevant_in_top5': [True, True]}
+  ok   Generating personalized playlists from a text prompt at a music streaming service
+         -> Hi! I'm writing a literature review for my thesis. Generating personalized playlists from 
+         answered  cited 2501.05894 2503.24193  |  answered  cited 2501.05894 2502.13713 2503.24193
+         {'cited_jaccard': 0.5, 'relevant_in_top5': [True, True]}
+  ok   Benchmark of approximate nearest neighbor indexes on modern embedding datasets with out-of
+         -> Hi! I'm writing a literature review for my thesis. Benchmark of approximate nearest neighb
+         answered  cited 2501.10479 2505.17810 2506.15986 2507.19802 2507.21989  |  answered  cited 2501.10479 2505.17810 2506.15986 2507.21989
+         {'cited_jaccard': 0.8, 'relevant_in_top5': [True, True]}
+
+== DIR-1: more specific query: its paper ranks the same or higher and is cited
+  ok   LLM reranker that is given the BM25 score of every candidate document in the prompt
+         answered  cited 2506.14086 2510.00143, rank generic 11 -> specific 1
+  ok   When does query expansion with a language model hurt retrieval, for example for ambiguous 
+         answered  cited 2505.12694 2507.11042, rank generic 2 -> specific 1
+  ok   Memory layer for AI agents built on a time-aware knowledge graph, compared with MemGPT
+         answered  cited 2501.13956 2511.01448, rank generic 17 -> specific 1
+
+== DIR-2: subject of the query replaced: the original paper is no longer cited, cited papers overlap <= 0.2
+  ok   Generating personalized playlists from a text prompt at a music streaming service
+         -> Generating personalized news feeds from a text prompt at a news website
+         answered  cited 2501.05894 2503.24193  |  answered  cited 2501.03276 2510.09136
+         {'cited_doc_jaccard': 0.0}
+  ok   Splitting source code into chunks along syntax tree nodes for code RAG
+         -> Splitting legal contracts into chunks along their sections for legal RAG
+         answered  cited 2502.15202 2506.15655 2510.10806  |  answered  cited 2510.06999 2510.19334
+         {'cited_doc_jaccard': 0.0}
+  ok   How much does jointly encoding user history and dialog context improve Hit@1 on Yelp conve
+         -> How much does jointly encoding images and text improve Recall@1 on fashion product search?
+         answered  cited 2506.17285  |  refused   cited -
+         {'cited_doc_jaccard': 0.0}
+
+== summary
+MFT-1  FAIL  2/4 cases
+MFT-2  PASS  3/3 cases
+INV-1  FAIL  3/4 cases
+INV-2  PASS  4/4 cases
+DIR-1  PASS  3/3 cases
+DIR-2  PASS  3/3 cases

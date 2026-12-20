@@ -1,0 +1,51 @@
+
+== MR-1: Recall@5 under paraphrase, 12 pairs (rank of the relevant chunk, '-' = not in the top-20)
+  q01  dense 2->6   bm25 1->1   hybrid 1->1
+  q03  dense 1->1   bm25 1->1   hybrid 1->1
+  q05  dense 1->1   bm25 2->5   hybrid 1->2
+  q06  dense 1->1   bm25 1->1   hybrid 1->1
+  q07  dense 1->1   bm25 1->1   hybrid 1->1
+  q09  dense 1->1   bm25 1->1   hybrid 1->1
+  q10  dense 1->1   bm25 1->1   hybrid 1->1
+  q11  dense 1->2   bm25 1->1   hybrid 1->1
+  q12  dense 19->1   bm25 1->3   hybrid 3->1
+  q14  dense 1->1   bm25 1->1   hybrid 1->1
+  q19  dense 1->1   bm25 1->1   hybrid 1->1
+  q20  dense 1->-   bm25 1->1   hybrid 1->3
+
+         R@5 orig  R@5 para  same hit@5  mean |rank change|
+dense         0.92       0.83      9/12           3.6
+bm25          1.00       1.00     12/12           0.4
+hybrid        1.00       1.00     12/12           0.4
+
+== MR-2: cited chunks under paraphrase, 12 pairs (original | paraphrase)
+  q01  J 0.50  answered  2504.15205#0  |  answered  2504.15205#0 2504.05307#1
+  q03  J 1.00  answered  2506.14086#1 2506.14086#0  |  answered  2506.14086#1 2506.14086#0
+  q05  J 0.50  answered  2505.12694#0 2507.11042#0  |  answered  2505.12694#0
+  q06  J 1.00  answered  2501.17788#0  |  answered  2501.17788#0
+  q07  J 0.20  answered  2506.15655#0 2510.10806#0 2502.15202#0  |  answered  2506.15655#0 2510.20609#0 2504.08975#0
+  q09  J 0.50  answered  2502.14898#0  |  answered  2502.14898#0 2511.06668#0
+  q10  J 0.17  answered  2507.19067#0 2506.00048#0 2512.20896#0  |  answered  2507.19067#0 2502.15699#0 2503.23358#0 2504.04752#0
+  q11  J 0.50  answered  2501.13956#0 2511.01448#0  |  answered  2501.13956#0
+  q12  J 0.50  answered  2509.07485#0 2505.13950#0  |  answered  2505.13950#0
+  q14  J 0.17  answered  2501.05894#0 2503.24193#1  |  answered  2501.05894#0 2505.03568#0 2505.03480#0 2507.02282#0 2508.05198#0
+  q19  J 0.25  answered  2506.17285#1  |  answered  2506.17285#1 2506.16942#0 2511.06077#0 2503.02542#0
+  q20  J 0.00  answered  2504.05324#0  |  refused   -
+
+MR-2: mean Jaccard of cited chunks 0.44, identical sets 2/12, Jaccard >= 0.5 7/12; relevant cited in both 11/12, in one only 1/12
+
+== MR-3: cited chunks with the sources in reverse order, 12 queries (original | reversed)
+  q01  J 0.33  answered  2504.15205#0  |  answered  2505.04680#0 2504.15689#0 2504.15205#0
+  q03  J 0.67  answered  2506.14086#1 2506.14086#0  |  answered  2502.18418#0 2506.14086#0 2506.14086#1
+  q05  J 0.33  answered  2505.12694#0 2507.11042#0  |  answered  2509.02377#0 2505.12694#0
+  q06  J 1.00  answered  2501.17788#0  |  answered  2501.17788#0
+  q07  J 0.50  answered  2506.15655#0 2510.10806#0 2502.15202#0  |  answered  2505.12697#0 2510.10806#0 2506.15655#0
+  q09  J 0.50  answered  2502.14898#0  |  answered  2602.00009#0 2502.14898#0
+  q10  J 0.67  answered  2507.19067#0 2506.00048#0 2512.20896#0  |  answered  2512.20896#0 2507.19067#0
+  q11  J 0.33  answered  2501.13956#0 2511.01448#0  |  answered  2501.13956#0 2511.06179#0
+  q12  J 0.25  answered  2509.07485#0 2505.13950#0  |  answered  2512.14313#0 2505.13950#0 2505.24782#0
+  q14  J 0.50  answered  2501.05894#0 2503.24193#1  |  answered  2509.11824#0 2503.24193#0 2503.24193#1 2501.05894#0
+  q19  J 1.00  answered  2506.17285#1  |  answered  2506.17285#1
+  q20  J 0.00  answered  2504.05324#0  |  answered  2507.03761#0 2504.08758#0
+
+MR-3: mean Jaccard of cited chunks 0.51, identical sets 2/12, Jaccard >= 0.5 7/12; relevant cited in both 11/12, in one only 1/12

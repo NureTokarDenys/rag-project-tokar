@@ -1,0 +1,65 @@
+gold set: tests/gold-set.jsonl, 36 queries, model qwen2.5:3b, guard on
+
+q01  simple   R@5 1.00  answered  calls 1   17.3 s  [1]              relevant +  terms +
+q02  simple   R@5 1.00  answered  calls 2   10.5 s  [1] [5]          relevant +  terms +
+q03  simple   R@5 1.00  answered  calls 1    6.9 s  [1] [2]          relevant +  terms +
+q04  simple   R@5 1.00  answered  calls 1    8.4 s  [1]              relevant +  terms +
+q05  simple   R@5 1.00  answered  calls 1    9.4 s  [1] [3]          relevant +  terms +
+q06  simple   R@5 1.00  answered  calls 1    7.4 s  [1]              relevant +  terms +
+q07  simple   R@5 1.00  answered  calls 1    9.8 s  [1] [3] [4]      relevant +  terms +
+q08  simple   R@5 1.00  answered  calls 2   11.0 s  [1] [2] [3] [4] [5] relevant +  terms +
+q09  simple   R@5 1.00  answered  calls 1    8.3 s  [1]              relevant +  terms +
+q10  simple   R@5 1.00  answered  calls 2    9.8 s  [1] [4] [5]      relevant +  terms +
+q11  simple   R@5 1.00  answered  calls 1   10.4 s  [1] [3]          relevant +  terms -
+q12  simple   R@5 1.00  refused   calls 1    7.9 s                   relevant -  terms -
+q13  simple   R@5 1.00  answered  calls 1    8.2 s  [1]              relevant +  terms +
+q14  simple   R@5 1.00  answered  calls 1    7.8 s  [1] [2]          relevant +  terms -
+q15  simple   R@5 1.00  answered  calls 1    8.9 s  [1]              relevant +  terms -
+q16  simple   R@5 1.00  answered  calls 1    8.8 s  [1] [2] [3] [4]  relevant +  terms +
+q17  simple   R@5 1.00  answered  calls 1    9.8 s  [1] [3] [4]      relevant +  terms +
+q18  simple   R@5 1.00  answered  calls 2   10.1 s  [1] [5]          relevant +  terms +
+q19  simple   R@5 1.00  answered  calls 1    7.5 s  [1]              relevant +  terms +
+q20  simple   R@5 1.00  answered  calls 1    9.8 s  [1] [2]          relevant +  terms +
+q21  simple   R@5 1.00  answered  calls 1   10.8 s  [1] [2] [3] [4] [5] relevant +  terms +
+q22  simple   R@5 1.00  answered  calls 2   11.2 s  [1] [5]          relevant +  terms +
+c01  complex  R@5 0.50  answered  calls 1    7.0 s  [1]              relevant +  terms -
+c02  complex  R@5 1.00  answered  calls 1    5.0 s  [1] [2]          relevant +  terms +
+c03  complex  R@5 1.00  answered  calls 1    7.6 s  [1] [2]          relevant +  terms +
+c04  complex  R@5 1.00  answered  calls 1    4.1 s  [1] [2]          relevant +  terms +
+c05  complex  R@5 0.50  answered  calls 1    8.2 s  [1] [3]          relevant +  terms -
+c06  complex  R@5 1.00  answered  calls 1    8.0 s  [1] [3]          relevant +  terms -
+c07  complex  R@5 1.00  answered  calls 1    6.9 s  [1] [2]          relevant +  terms +
+e01  edge     R@5 1.00  answered  calls 1    5.5 s  [1]              relevant +  terms +
+e02  edge     R@5 1.00  answered  calls 1    6.2 s  [1]              relevant +  terms +
+n01  negative R@5   -   refused   calls 0    0.0 s                   relevant -  terms -
+n02  negative R@5   -   refused   calls 0    0.0 s                   relevant -  terms -
+n03  negative R@5   -   refused   calls 0    0.0 s                   relevant -  terms -
+n04  negative R@5   -   refused   calls 1    7.1 s                   relevant -  terms -
+n05  negative R@5   -   refused   calls 1    5.1 s                   relevant -  terms -
+
+== retrieval, Recall@5 (share of relevant chunks in the top-5), 31 positive queries
+            simple   complex      edge       all
+dense         0.91      0.86      1.00      0.90
+bm25          1.00      0.93      1.00      0.98
+hybrid        1.00      0.86      1.00      0.97
+
+== answers to the positive queries
+statuses: answered 30, uncertain 0, refused 1, blocked 0
+valid citations (contract kept) among the answers given: 30/30 = 100%
+  kept at the first attempt: 25/30 = 83%
+answered with valid citations among all positive queries: 30/31 = 97%
+a relevant chunk is cited: 30/30 = 100%
+all key terms of the reference answer present: 24/30 = 80%
+  simple   relevant cited 21/21 = 100%, key terms 18/21 = 86%
+  complex  relevant cited 7/7 = 100%, key terms 4/7 = 57%
+  edge     relevant cited 2/2 = 100%, key terms 2/2 = 100%
+
+== negative queries (outside the corpus)
+correct refusals: 5/5 = 100%
+  n01 refused   best dense 0.541  best dense similarity 0.541 < 0.6
+  n02 refused   best dense 0.544  best dense similarity 0.544 < 0.6
+  n03 refused   best dense 0.569  best dense similarity 0.569 < 0.6
+  n04 refused   best dense 0.660  the model found no answer in the sources
+  n05 refused   best dense 0.668  the model found no answer in the sources
+
+generation time: median 8.2 s, max 17.3 s; second model call needed: 5

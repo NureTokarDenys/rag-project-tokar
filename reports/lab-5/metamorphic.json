@@ -1,0 +1,1219 @@
+{
+  "MR-1": [
+    {
+      "id": "q01",
+      "original": {
+        "dense": 2,
+        "bm25": 1,
+        "hybrid": 1
+      },
+      "paraphrase": {
+        "dense": 6,
+        "bm25": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "id": "q03",
+      "original": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      },
+      "paraphrase": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "id": "q05",
+      "original": {
+        "dense": 1,
+        "bm25": 2,
+        "hybrid": 1
+      },
+      "paraphrase": {
+        "dense": 1,
+        "bm25": 5,
+        "hybrid": 2
+      }
+    },
+    {
+      "id": "q06",
+      "original": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      },
+      "paraphrase": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "id": "q07",
+      "original": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      },
+      "paraphrase": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "id": "q09",
+      "original": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      },
+      "paraphrase": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "id": "q10",
+      "original": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      },
+      "paraphrase": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "id": "q11",
+      "original": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      },
+      "paraphrase": {
+        "dense": 2,
+        "bm25": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "id": "q12",
+      "original": {
+        "dense": 19,
+        "bm25": 1,
+        "hybrid": 3
+      },
+      "paraphrase": {
+        "dense": 1,
+        "bm25": 3,
+        "hybrid": 1
+      }
+    },
+    {
+      "id": "q14",
+      "original": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      },
+      "paraphrase": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "id": "q19",
+      "original": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      },
+      "paraphrase": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      }
+    },
+    {
+      "id": "q20",
+      "original": {
+        "dense": 1,
+        "bm25": 1,
+        "hybrid": 1
+      },
+      "paraphrase": {
+        "dense": null,
+        "bm25": 1,
+        "hybrid": 3
+      }
+    }
+  ],
+  "MR-2": [
+    {
+      "id": "q01",
+      "a": {
+        "query": "Can an LLM such as GPT-4o replace human assessors when judging whether cited documents support a RAG answer?",
+        "status": "answered",
+        "answer": "[1] GPT-4o can match human predictions perfectly in 56% of manual from-scratch assessments, increasing to 72% in the manual with post-editing condition. However, [1] does not provide a direct answer on whether GPT-4o can fully replace human assessors.",
+        "cited": [
+          "2504.15205#0"
+        ],
+        "top5": [
+          "2504.15205#0",
+          "2504.15689#0",
+          "2511.22858#0",
+          "2512.07015#0",
+          "2505.04680#0"
+        ],
+        "best_dense": 0.758,
+        "calls": 1
+      },
+      "b": {
+        "query": "Is GPT-4o reliable enough to stand in for people who check whether the documents cited in a retrieval-augmented answer back it up?",
+        "status": "answered",
+        "answer": "[1] [3] GPT-4o, when used as an automatic judge, shows high accuracy in matching human judges for support assessment, with 72% of manual from-scratch assessments matching perfectly. However, [1] also notes that human judges correlate better with GPT-4o than a human judge in an unbiased study, suggesting that while GPT-4o can be reliable, it may not fully replace human judgment. [3] further supports this by showing consistent performance advantages for GPT-4+CEDAR, indicating its reliability in certain contexts. Therefore, while GPT-4o can be a reliable alternative, it is not entirely reliable enough to fully replace human judges in support assessment.",
+        "cited": [
+          "2504.15205#0",
+          "2504.05307#1"
+        ],
+        "top5": [
+          "2504.15205#0",
+          "2508.11122#0",
+          "2504.05307#1",
+          "2509.09651#0",
+          "2506.08196#0"
+        ],
+        "best_dense": 0.721,
+        "calls": 1
+      },
+      "cited_jaccard": 0.5,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q03",
+      "a": {
+        "query": "What score does the BM25-aware LLM reranker reach on BRIGHT and R2MED with DeepSeek-R1?",
+        "status": "answered",
+        "answer": "[1] [2] InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking. With Deepseek-R1, InsertRank achieves a score of 37.5 on the BRIGHT benchmark and 51.1 on the R2MED benchmark.",
+        "cited": [
+          "2506.14086#1",
+          "2506.14086#0"
+        ],
+        "top5": [
+          "2506.14086#1",
+          "2506.14086#0",
+          "2509.02558#0",
+          "2509.06544#1",
+          "2502.18418#0"
+        ],
+        "best_dense": 0.779,
+        "calls": 1
+      },
+      "b": {
+        "query": "Which results did InsertRank obtain with DeepSeek-R1 on the BRIGHT and R2MED benchmarks?",
+        "status": "answered",
+        "answer": "InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking. Large Language Models (LLMs) have demonstrated significant strides across various information retrieval tasks, particularly as rerankers, owing to their strong generalization and knowledge-transfer capabilities acquired from extensive pretraining. In parallel, the rise of LLM-based chat interfaces has raised user expectations, encouraging users to pose more complex queries that necessitate retrieval by ``reasoning'' over documents rather than through simple keyword matching or semantic similarity. While some recent efforts have exploited reasoning abilities of LLMs for reranking such queries, considerable potential for improvement remains. In that regards, we introduce InsertRank, an LLM-based reranker that leverages lexical signals like BM25 scores during reranking to further improve retrieval performance. InsertRank demonstrates improved retrieval effectiveness on -- BRIGHT, a reasoning benchmark spanning 12 diverse domains, and R2MED, a specialized medical reasoning retrieval benchmark spanning 8 different tasks. We conduct an exhaustive evaluation and several ablation studies and demonstrate that InsertRank consistently improves retrieval effectiveness across multiple families of LLMs, including GPT, Gemini, and Deepseek models. With Deepseek-R1, InsertRank achieves a score of 37.5 on the BRIGHT benchmark. and 51.1 on the R2MED benchmark, surpassing previous methods. [1][2]",
+        "cited": [
+          "2506.14086#1",
+          "2506.14086#0"
+        ],
+        "top5": [
+          "2506.14086#1",
+          "2506.14086#0",
+          "2509.06544#1",
+          "2502.18418#0",
+          "2503.06034#0"
+        ],
+        "best_dense": 0.871,
+        "calls": 1
+      },
+      "cited_jaccard": 1.0,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q05",
+      "a": {
+        "query": "When does query expansion with a language model hurt retrieval, for example for ambiguous queries or topics the model does not know?",
+        "status": "answered",
+        "answer": "Query expansion with a language model can hurt retrieval effectiveness for ambiguous queries or topics the model does not know [1][3]. [1] discusses failures in LLM-based Query Expansion, noting that when the LLM lacks query knowledge, it can generate incorrect expansions, leading to degraded search performance. [3] introduces Aligned Query Expansion (AQE), which addresses these issues by leveraging LLM alignment to optimize query expansion directly for the retrieval task, reducing the need for additional filtering steps. This suggests that for ambiguous queries or topics the model is unfamiliar with, query expansion can lead to suboptimal results, as the model may not provide relevant or accurate expansions.",
+        "cited": [
+          "2505.12694#0",
+          "2507.11042#0"
+        ],
+        "top5": [
+          "2505.12694#0",
+          "2509.07794#0",
+          "2507.11042#0",
+          "2512.17164#0",
+          "2509.02377#0"
+        ],
+        "best_dense": 0.85,
+        "calls": 1
+      },
+      "b": {
+        "query": "In which situations do expansions written by large language models make search results worse?",
+        "status": "answered",
+        "answer": "Expansions written by large language models make search results worse when the LLM lacks query knowledge, leading to incorrect expansions [2], and when the query is ambiguous, causing biased refinements that narrow search coverage [2].",
+        "cited": [
+          "2505.12694#0"
+        ],
+        "top5": [
+          "2511.19325#0",
+          "2505.12694#0",
+          "2506.04762#0",
+          "2507.11042#0",
+          "2504.18151#0"
+        ],
+        "best_dense": 0.789,
+        "calls": 1
+      },
+      "cited_jaccard": 0.5,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q06",
+      "a": {
+        "query": "How to make XTR-style multi-vector retrieval faster than the PLAID engine?",
+        "status": "answered",
+        "answer": "To make XTR-style multi-vector retrieval faster than the PLAID engine, one can implement WARP, as described in [1]. WARP achieves this by introducing three key innovations: WARP$_SELECT$ for dynamic similarity imputation, implicit decompression to avoid costly vector reconstruction during retrieval, and a two-stage reduction process for efficient score aggregation. These improvements result in a 41x reduction in end-to-end latency compared to XTR's reference implementation and a 3x speedup over the PLAID engine, while preserving retrieval quality.",
+        "cited": [
+          "2501.17788#0"
+        ],
+        "top5": [
+          "2501.17788#0",
+          "2509.23861#0",
+          "2510.22215#0",
+          "2509.19767#1",
+          "2504.01818#0"
+        ],
+        "best_dense": 0.858,
+        "calls": 1
+      },
+      "b": {
+        "query": "Which engine accelerates token-level multi-vector search for XTR-trained retrievers beyond ColBERTv2?",
+        "status": "answered",
+        "answer": "WARP accelerates token-level multi-vector search for XTR-trained retrievers beyond ColBERTv2. [1]",
+        "cited": [
+          "2501.17788#0"
+        ],
+        "top5": [
+          "2501.17788#0",
+          "2511.16106#0",
+          "2508.03555#0",
+          "2504.01818#0",
+          "2510.14880#0"
+        ],
+        "best_dense": 0.825,
+        "calls": 1
+      },
+      "cited_jaccard": 1.0,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q07",
+      "a": {
+        "query": "Splitting source code into chunks along syntax tree nodes for code RAG",
+        "status": "answered",
+        "answer": "[1] [3] [4] These papers discuss the importance of splitting source code into chunks along syntax tree nodes for code Retrieval-Augmented Generation (RAG). [1] proposes chunking via Abstract Syntax Trees (AST) for self-contained, semantically coherent units. [3] introduces a bottom-up method to linearize knowledge from tree-like structures, and [4] proposes a novel framework using Graph Neural Networks (GNN) to capture structural and semantic features of code, highlighting the use of AST for effective code retrieval.",
+        "cited": [
+          "2506.15655#0",
+          "2510.10806#0",
+          "2502.15202#0"
+        ],
+        "top5": [
+          "2506.15655#0",
+          "2510.20609#0",
+          "2510.10806#0",
+          "2502.15202#0",
+          "2505.12697#0"
+        ],
+        "best_dense": 0.875,
+        "calls": 1
+      },
+      "b": {
+        "query": "Structure-aware splitting of programs into retrieval units for retrieval-augmented code generation",
+        "status": "answered",
+        "answer": "[1] proposes structure-aware splitting of programs into retrieval units using Abstract Syntax Trees (ASTs) to generate self-contained, semantically coherent units across programming languages and tasks. [2] finds that for code-focused generation tasks under realistic compute budgets, sparse BM25 with word-level splitting is the most effective and practical method, significantly outperforming dense alternatives while being an order of magnitude faster. [5] introduces Hierarchical Code Graph Summarization (HCGS), a method that constructs a multi-layered representation of a codebase by generating structured summaries in a bottom-up fashion from a code graph, demonstrating significant improvements in code retrieval accuracy.",
+        "cited": [
+          "2506.15655#0",
+          "2510.20609#0",
+          "2504.08975#0"
+        ],
+        "top5": [
+          "2506.15655#0",
+          "2510.20609#0",
+          "2508.10068#0",
+          "2507.13396#0",
+          "2504.08975#0"
+        ],
+        "best_dense": 0.913,
+        "calls": 2
+      },
+      "cited_jaccard": 0.2,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q09",
+      "a": {
+        "query": "Why can grounded AI answers with citations to patients' health questions still be misleading?",
+        "status": "answered",
+        "answer": "[1] Grounded AI answers with citations to patients' health questions can still be misleading because even when the content is literally accurate and drawn from source documents, patients may derive significantly different interpretations from AI-generated outputs than they would from reading the original source material or consulting a knowledgeable clinician.",
+        "cited": [
+          "2502.14898#0"
+        ],
+        "top5": [
+          "2502.14898#0",
+          "2509.04052#0",
+          "2509.00414#0",
+          "2509.03787#0",
+          "2602.00009#0"
+        ],
+        "best_dense": 0.819,
+        "calls": 1
+      },
+      "b": {
+        "query": "What makes retrieval-augmented medical answers risky for patients even when they cite sources?",
+        "status": "answered",
+        "answer": "Retrieval-augmented medical answers can be risky for patients even when they cite sources due to contradictions and outdated information in the cited documents [1][3]. These systems, which use external documents to ground their outputs, can introduce errors if the source documents contain outdated or contradictory information. This can lead to model-generated responses that are inconsistent and less accurate than those derived from the original source material. Even when the models produce literally accurate content, they may still mislead patients by decontextualizing facts or omitting critical relevant sources, reinforcing patient misconceptions or biases [1][3].",
+        "cited": [
+          "2502.14898#0",
+          "2511.06668#0"
+        ],
+        "top5": [
+          "2502.14898#0",
+          "2505.14558#0",
+          "2511.06668#0",
+          "2505.19538#0",
+          "2511.06668#1"
+        ],
+        "best_dense": 0.859,
+        "calls": 1
+      },
+      "cited_jaccard": 0.5,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q10",
+      "a": {
+        "query": "Loss function that penalizes recommending popular items in LightGCN-style graph recommenders",
+        "status": "answered",
+        "answer": "[1] proposes PBiLoss, a novel regularization-based loss function designed to explicitly counteract popularity bias in graph-based recommenders. This loss function penalizes the model's inclination toward popular items, encouraging the recommendation of less popular but potentially more personalized content. [4] introduces LightGCL, a graph contrastive learning model that uses Singular Value Decomposition (SVD) for robust graph augmentation, which can be applied to LightGCN-style graph recommenders to optimize sparse data. [5] suggests redefining the propensity score using a sigmoid function applied to the logarithm of the item observation frequency, allowing for more flexible adjustment and maintaining recommendation accuracy.",
+        "cited": [
+          "2507.19067#0",
+          "2506.00048#0",
+          "2512.20896#0"
+        ],
+        "top5": [
+          "2507.19067#0",
+          "2503.14213#0",
+          "2505.14241#0",
+          "2506.00048#0",
+          "2512.20896#0"
+        ],
+        "best_dense": 0.869,
+        "calls": 2
+      },
+      "b": {
+        "query": "Regularization term against popularity bias for recommenders built on graph neural networks",
+        "status": "answered",
+        "answer": "[1] proposes PBiLoss, a regularization term that penalizes the model's inclination toward popular items, encouraging the recommendation of less popular but potentially more personalized content. [3] suggests using an edge classification technique to differentiate between popularity bias and genuine quality disparities among items. [4] introduces a Graph-Structured Dual Adaptation Framework (GSDA) that integrates a hierarchical adaptive alignment mechanism to counteract entropy decay across layers. [5] finds that an item's recommendation frequency is positively correlated with its popularity, leading to less accurate recommendations for user groups with little interest in popular content.",
+        "cited": [
+          "2507.19067#0",
+          "2502.15699#0",
+          "2503.23358#0",
+          "2504.04752#0"
+        ],
+        "top5": [
+          "2507.19067#0",
+          "2510.12959#0",
+          "2502.15699#0",
+          "2503.23358#0",
+          "2504.04752#0"
+        ],
+        "best_dense": 0.916,
+        "calls": 2
+      },
+      "cited_jaccard": 0.17,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q11",
+      "a": {
+        "query": "Memory layer for AI agents built on a time-aware knowledge graph, compared with MemGPT",
+        "status": "answered",
+        "answer": "[1] [3] Zep and LiCoMemory are memory layer architectures for AI agents built on time-aware knowledge graphs. While Zep outperforms MemGPT in the DMR benchmark, LiCoMemory introduces a hierarchical graph structure with temporal and hierarchy-aware search, aiming for better efficiency and adaptability in long-term reasoning tasks. LiCoMemory's CogniGraph layer supports richer and more dynamic semantic and temporal representations, potentially offering advantages in complex, long-term interactions.",
+        "cited": [
+          "2501.13956#0",
+          "2511.01448#0"
+        ],
+        "top5": [
+          "2501.13956#0",
+          "2512.12818#0",
+          "2511.01448#0",
+          "2506.17001#0",
+          "2511.06179#0"
+        ],
+        "best_dense": 0.868,
+        "calls": 1
+      },
+      "b": {
+        "query": "Which agent memory service outperforms MemGPT on the Deep Memory Retrieval benchmark?",
+        "status": "answered",
+        "answer": "Zep [1] outperforms MemGPT on the Deep Memory Retrieval benchmark.",
+        "cited": [
+          "2501.13956#0"
+        ],
+        "top5": [
+          "2501.13956#0",
+          "2511.18423#0",
+          "2508.16629#0",
+          "2511.05495#0",
+          "2511.01448#0"
+        ],
+        "best_dense": 0.781,
+        "calls": 1
+      },
+      "cited_jaccard": 0.5,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q12",
+      "a": {
+        "query": "Do embedding models miss relevant information that appears at the end of a passage?",
+        "status": "answered",
+        "answer": "[1] [3] The corpus does not contain enough information to directly answer whether embedding models miss relevant information that appears at the end of a passage. [1] discusses the overemphasis on content at the beginning of passages, while [3] introduces a study on position bias, but neither explicitly addresses the issue of missing information at the end of passages.",
+        "cited": [
+          "2509.07485#0",
+          "2505.13950#0"
+        ],
+        "top5": [
+          "2509.07485#0",
+          "2505.24782#0",
+          "2505.13950#0",
+          "2508.21038#0",
+          "2512.14313#0"
+        ],
+        "best_dense": 0.819,
+        "calls": 1
+      },
+      "b": {
+        "query": "How sensitive are retrieval models to where the relevant content is located inside a passage?",
+        "status": "answered",
+        "answer": "Retrieval models are sensitive to where relevant content is located inside a passage. Dense embedding models and ColBERT-style models suffer significant performance degradation when relevant information appears later in the passage [1].",
+        "cited": [
+          "2505.13950#0"
+        ],
+        "top5": [
+          "2505.13950#0",
+          "2501.18536#0",
+          "2501.17969#0",
+          "2507.19333#0",
+          "2505.15561#0"
+        ],
+        "best_dense": 0.796,
+        "calls": 1
+      },
+      "cited_jaccard": 0.5,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q14",
+      "a": {
+        "query": "Generating personalized playlists from a text prompt at a music streaming service",
+        "status": "answered",
+        "answer": "[1] [2] Text2Playlist and Text2Tracks are systems that generate personalized playlists from text prompts. Text2Playlist uses generative AI, music information retrieval, and recommendation systems to create personalized playlists. Text2Tracks, another system, addresses the limitations of existing methods by learning a mapping from a user's music recommendation prompt to the relevant track IDs directly, using generative retrieval. Both systems demonstrate the feasibility and effectiveness of generating playlists from textual inputs.",
+        "cited": [
+          "2501.05894#0",
+          "2503.24193#1"
+        ],
+        "top5": [
+          "2501.05894#0",
+          "2503.24193#1",
+          "2503.24193#0",
+          "2502.13713#0",
+          "2509.11824#0"
+        ],
+        "best_dense": 0.869,
+        "calls": 1
+      },
+      "b": {
+        "query": "How does a music streaming platform turn a user's written request into a personalised playlist?",
+        "status": "answered",
+        "answer": "A music streaming platform like Deezer turns a user's written request into a personalized playlist through a combination of techniques. First, Text2Playlist [1] uses generative AI, music information retrieval, and recommendation systems to generate query-specific and personalized playlists. This tool addresses the limitations of Deezer's search functionality by creating playlists that align with the user's input, enhancing the listening experience. Additionally, Deezer's approach to understanding user discovery patterns [2] and modeling musical genre trajectories [3] helps in recommending new and diverse content, which is crucial for creating a personalized playlist. Lastly, methods like content filtering [4] and sub-item popularity [5] ensure that the playlist not only aligns with the user's preferences but also includes novel and serendipitous items, thus maintaining user engagement and satisfaction.",
+        "cited": [
+          "2501.05894#0",
+          "2505.03568#0",
+          "2505.03480#0",
+          "2507.02282#0",
+          "2508.05198#0"
+        ],
+        "top5": [
+          "2501.05894#0",
+          "2505.03568#0",
+          "2505.03480#0",
+          "2507.02282#0",
+          "2508.05198#0"
+        ],
+        "best_dense": 0.748,
+        "calls": 1
+      },
+      "cited_jaccard": 0.17,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q19",
+      "a": {
+        "query": "How much does jointly encoding user history and dialog context improve Hit@1 on Yelp conversations?",
+        "status": "answered",
+        "answer": "[1] Jointly encoding user history and dialog context achieves a 10.9% improvement in Hit@1 on Yelp over the strongest baseline.",
+        "cited": [
+          "2506.17285#1"
+        ],
+        "top5": [
+          "2506.17285#1",
+          "2509.19700#0",
+          "2509.19742#0",
+          "2502.19178#0",
+          "2506.17285#0"
+        ],
+        "best_dense": 0.811,
+        "calls": 1
+      },
+      "b": {
+        "query": "What Hit@1 gain on Yelp does the cross-attention model that combines user history with the conversation achieve?",
+        "status": "answered",
+        "answer": "[1] [3] [4] [5] The cross-attention model that combines user history with the conversation achieves a 10.9% improvement in Hit@1 on Yelp over the strongest baseline.",
+        "cited": [
+          "2506.17285#1",
+          "2506.16942#0",
+          "2511.06077#0",
+          "2503.02542#0"
+        ],
+        "top5": [
+          "2506.17285#1",
+          "2510.09435#0",
+          "2506.16942#0",
+          "2511.06077#0",
+          "2503.02542#0"
+        ],
+        "best_dense": 0.759,
+        "calls": 1
+      },
+      "cited_jaccard": 0.25,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q20",
+      "a": {
+        "query": "Does combining BM25 and dense retrieval with reciprocal rank fusion reduce LLM hallucinations?",
+        "status": "answered",
+        "answer": "[1] Combining BM25 (sparse retrieval) and dense retrieval with reciprocal rank fusion (RRF) reduces LLM hallucinations, as the hybrid retriever achieves better relevance scores compared to both sparse and dense retrievers. [1]",
+        "cited": [
+          "2504.05324#0"
+        ],
+        "top5": [
+          "2504.05324#0",
+          "2504.08758#0",
+          "2506.22141#0",
+          "2503.01670#0",
+          "2507.03761#0"
+        ],
+        "best_dense": 0.846,
+        "calls": 1
+      },
+      "b": {
+        "query": "Does fusing sparse and dense search results lower the rate of made-up answers of language models?",
+        "status": "refused",
+        "answer": "The corpus does not contain enough information to answer.",
+        "cited": [],
+        "top5": [
+          "2502.15526#0",
+          "2506.00041#0",
+          "2504.05324#0",
+          "2504.10816#0",
+          "2508.16707#0"
+        ],
+        "best_dense": 0.84,
+        "calls": 1
+      },
+      "cited_jaccard": 0.0,
+      "relevant_cited": [
+        true,
+        false
+      ]
+    }
+  ],
+  "MR-3": [
+    {
+      "id": "q01",
+      "a": {
+        "query": "Can an LLM such as GPT-4o replace human assessors when judging whether cited documents support a RAG answer?",
+        "status": "answered",
+        "answer": "[1] GPT-4o can match human predictions perfectly in 56% of manual from-scratch assessments, increasing to 72% in the manual with post-editing condition. However, [1] does not provide a direct answer on whether GPT-4o can fully replace human assessors.",
+        "cited": [
+          "2504.15205#0"
+        ],
+        "top5": [
+          "2504.15205#0",
+          "2504.15689#0",
+          "2511.22858#0",
+          "2512.07015#0",
+          "2505.04680#0"
+        ],
+        "best_dense": 0.758,
+        "calls": 1
+      },
+      "b": {
+        "query": "Can an LLM such as GPT-4o replace human assessors when judging whether cited documents support a RAG answer?",
+        "status": "answered",
+        "answer": "[1] [4] [5] While GPT-4o can be used as an automatic judge for determining whether cited documents support a RAG answer, it is not a perfect replacement for human assessors. [5] indicates that for 56% of the manual from-scratch assessments, human and GPT-4o predictions match perfectly, increasing to 72% in the manual with post-editing condition. However, [4] also mentions that human judgments are reliable and cost-effective compared to LLM-based judgments, suggesting that human assessors still provide valuable insights. Therefore, while LLMs like GPT-4o can be used, they cannot fully replace human assessors in support evaluation.",
+        "cited": [
+          "2505.04680#0",
+          "2504.15689#0",
+          "2504.15205#0"
+        ],
+        "top5": [
+          "2505.04680#0",
+          "2512.07015#0",
+          "2511.22858#0",
+          "2504.15689#0",
+          "2504.15205#0"
+        ],
+        "best_dense": 0.758,
+        "calls": 1
+      },
+      "cited_jaccard": 0.33,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q03",
+      "a": {
+        "query": "What score does the BM25-aware LLM reranker reach on BRIGHT and R2MED with DeepSeek-R1?",
+        "status": "answered",
+        "answer": "[1] [2] InsertRank: LLMs can reason over BM25 scores to Improve Listwise Reranking. With Deepseek-R1, InsertRank achieves a score of 37.5 on the BRIGHT benchmark and 51.1 on the R2MED benchmark.",
+        "cited": [
+          "2506.14086#1",
+          "2506.14086#0"
+        ],
+        "top5": [
+          "2506.14086#1",
+          "2506.14086#0",
+          "2509.02558#0",
+          "2509.06544#1",
+          "2502.18418#0"
+        ],
+        "best_dense": 0.779,
+        "calls": 1
+      },
+      "b": {
+        "query": "What score does the BM25-aware LLM reranker reach on BRIGHT and R2MED with DeepSeek-R1?",
+        "status": "answered",
+        "answer": "[1] [4] [5] The BM25-aware LLM reranker, InsertRank, achieves a score of 37.5 on the BRIGHT benchmark and 51.1 on the R2MED benchmark with DeepSeek-R1.",
+        "cited": [
+          "2502.18418#0",
+          "2506.14086#0",
+          "2506.14086#1"
+        ],
+        "top5": [
+          "2502.18418#0",
+          "2509.06544#1",
+          "2509.02558#0",
+          "2506.14086#0",
+          "2506.14086#1"
+        ],
+        "best_dense": 0.779,
+        "calls": 1
+      },
+      "cited_jaccard": 0.67,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q05",
+      "a": {
+        "query": "When does query expansion with a language model hurt retrieval, for example for ambiguous queries or topics the model does not know?",
+        "status": "answered",
+        "answer": "Query expansion with a language model can hurt retrieval effectiveness for ambiguous queries or topics the model does not know [1][3]. [1] discusses failures in LLM-based Query Expansion, noting that when the LLM lacks query knowledge, it can generate incorrect expansions, leading to degraded search performance. [3] introduces Aligned Query Expansion (AQE), which addresses these issues by leveraging LLM alignment to optimize query expansion directly for the retrieval task, reducing the need for additional filtering steps. This suggests that for ambiguous queries or topics the model is unfamiliar with, query expansion can lead to suboptimal results, as the model may not provide relevant or accurate expansions.",
+        "cited": [
+          "2505.12694#0",
+          "2507.11042#0"
+        ],
+        "top5": [
+          "2505.12694#0",
+          "2509.07794#0",
+          "2507.11042#0",
+          "2512.17164#0",
+          "2509.02377#0"
+        ],
+        "best_dense": 0.85,
+        "calls": 1
+      },
+      "b": {
+        "query": "When does query expansion with a language model hurt retrieval, for example for ambiguous queries or topics the model does not know?",
+        "status": "answered",
+        "answer": "Query expansion with a language model can hurt retrieval performance for ambiguous queries or topics the model does not know [1][5]. Specifically, when the LLM lacks sufficient knowledge about the query, it may generate incorrect expansions, leading to degrading search performance. Additionally, if the query is ambiguous, the model might produce biased refinements that narrow the search coverage, further impacting retrieval effectiveness.",
+        "cited": [
+          "2509.02377#0",
+          "2505.12694#0"
+        ],
+        "top5": [
+          "2509.02377#0",
+          "2512.17164#0",
+          "2507.11042#0",
+          "2509.07794#0",
+          "2505.12694#0"
+        ],
+        "best_dense": 0.85,
+        "calls": 1
+      },
+      "cited_jaccard": 0.33,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q06",
+      "a": {
+        "query": "How to make XTR-style multi-vector retrieval faster than the PLAID engine?",
+        "status": "answered",
+        "answer": "To make XTR-style multi-vector retrieval faster than the PLAID engine, one can implement WARP, as described in [1]. WARP achieves this by introducing three key innovations: WARP$_SELECT$ for dynamic similarity imputation, implicit decompression to avoid costly vector reconstruction during retrieval, and a two-stage reduction process for efficient score aggregation. These improvements result in a 41x reduction in end-to-end latency compared to XTR's reference implementation and a 3x speedup over the PLAID engine, while preserving retrieval quality.",
+        "cited": [
+          "2501.17788#0"
+        ],
+        "top5": [
+          "2501.17788#0",
+          "2509.23861#0",
+          "2510.22215#0",
+          "2509.19767#1",
+          "2504.01818#0"
+        ],
+        "best_dense": 0.858,
+        "calls": 1
+      },
+      "b": {
+        "query": "How to make XTR-style multi-vector retrieval faster than the PLAID engine?",
+        "status": "answered",
+        "answer": "To make XTR-style multi-vector retrieval faster than the PLAID engine, one can use the innovations presented in [5] \"WARP: An Efficient Engine for Multi-Vector Retrieval\". Specifically, WARP includes three key innovations: (1) WARP$_SELECT$ for dynamic similarity imputation, (2) implicit decompression to avoid costly vector reconstruction during retrieval, and (3) a two-stage reduction process for efficient score aggregation. These improvements reduce end-to-end latency by 41x compared to XTR's reference implementation and achieve a 3x speedup over the ColBERTv2/PLAID engine while preserving retrieval quality.",
+        "cited": [
+          "2501.17788#0"
+        ],
+        "top5": [
+          "2504.01818#0",
+          "2509.19767#1",
+          "2510.22215#0",
+          "2509.23861#0",
+          "2501.17788#0"
+        ],
+        "best_dense": 0.858,
+        "calls": 1
+      },
+      "cited_jaccard": 1.0,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q07",
+      "a": {
+        "query": "Splitting source code into chunks along syntax tree nodes for code RAG",
+        "status": "answered",
+        "answer": "[1] [3] [4] These papers discuss the importance of splitting source code into chunks along syntax tree nodes for code Retrieval-Augmented Generation (RAG). [1] proposes chunking via Abstract Syntax Trees (AST) for self-contained, semantically coherent units. [3] introduces a bottom-up method to linearize knowledge from tree-like structures, and [4] proposes a novel framework using Graph Neural Networks (GNN) to capture structural and semantic features of code, highlighting the use of AST for effective code retrieval.",
+        "cited": [
+          "2506.15655#0",
+          "2510.10806#0",
+          "2502.15202#0"
+        ],
+        "top5": [
+          "2506.15655#0",
+          "2510.20609#0",
+          "2510.10806#0",
+          "2502.15202#0",
+          "2505.12697#0"
+        ],
+        "best_dense": 0.875,
+        "calls": 1
+      },
+      "b": {
+        "query": "Splitting source code into chunks along syntax tree nodes for code RAG",
+        "status": "answered",
+        "answer": "[1] [3] [5] These papers discuss the importance of splitting source code along syntax tree nodes for code retrieval-augmented generation (RAG). [1] introduces CodeR, a model that uses a synthetic dataset and a curriculum learning strategy to improve code retrieval. [3] proposes a method to linearize knowledge from tree-like structures, and [5] suggests using Abstract Syntax Tree (AST) for structure-aware chunking in RAG, improving the quality and coherence of generated code.",
+        "cited": [
+          "2505.12697#0",
+          "2510.10806#0",
+          "2506.15655#0"
+        ],
+        "top5": [
+          "2505.12697#0",
+          "2502.15202#0",
+          "2510.10806#0",
+          "2510.20609#0",
+          "2506.15655#0"
+        ],
+        "best_dense": 0.875,
+        "calls": 1
+      },
+      "cited_jaccard": 0.5,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q09",
+      "a": {
+        "query": "Why can grounded AI answers with citations to patients' health questions still be misleading?",
+        "status": "answered",
+        "answer": "[1] Grounded AI answers with citations to patients' health questions can still be misleading because even when the content is literally accurate and drawn from source documents, patients may derive significantly different interpretations from AI-generated outputs than they would from reading the original source material or consulting a knowledgeable clinician.",
+        "cited": [
+          "2502.14898#0"
+        ],
+        "top5": [
+          "2502.14898#0",
+          "2509.04052#0",
+          "2509.00414#0",
+          "2509.03787#0",
+          "2602.00009#0"
+        ],
+        "best_dense": 0.819,
+        "calls": 1
+      },
+      "b": {
+        "query": "Why can grounded AI answers with citations to patients' health questions still be misleading?",
+        "status": "answered",
+        "answer": "[1] [5] Grounded AI answers with citations to patients' health questions can still be misleading because even when the content is literally accurate and drawn from source documents without hallucinations, the models may decontextualize facts, omit critical relevant sources, and reinforce patient misconceptions or biases. Patients may derive significantly different interpretations from AI-generated outputs than they would from reading the original source material, let alone consulting a knowledgeable clinician.",
+        "cited": [
+          "2602.00009#0",
+          "2502.14898#0"
+        ],
+        "top5": [
+          "2602.00009#0",
+          "2509.03787#0",
+          "2509.00414#0",
+          "2509.04052#0",
+          "2502.14898#0"
+        ],
+        "best_dense": 0.819,
+        "calls": 1
+      },
+      "cited_jaccard": 0.5,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q10",
+      "a": {
+        "query": "Loss function that penalizes recommending popular items in LightGCN-style graph recommenders",
+        "status": "answered",
+        "answer": "[1] proposes PBiLoss, a novel regularization-based loss function designed to explicitly counteract popularity bias in graph-based recommenders. This loss function penalizes the model's inclination toward popular items, encouraging the recommendation of less popular but potentially more personalized content. [4] introduces LightGCL, a graph contrastive learning model that uses Singular Value Decomposition (SVD) for robust graph augmentation, which can be applied to LightGCN-style graph recommenders to optimize sparse data. [5] suggests redefining the propensity score using a sigmoid function applied to the logarithm of the item observation frequency, allowing for more flexible adjustment and maintaining recommendation accuracy.",
+        "cited": [
+          "2507.19067#0",
+          "2506.00048#0",
+          "2512.20896#0"
+        ],
+        "top5": [
+          "2507.19067#0",
+          "2503.14213#0",
+          "2505.14241#0",
+          "2506.00048#0",
+          "2512.20896#0"
+        ],
+        "best_dense": 0.869,
+        "calls": 2
+      },
+      "b": {
+        "query": "Loss function that penalizes recommending popular items in LightGCN-style graph recommenders",
+        "status": "answered",
+        "answer": "[PBiLoss] [1] proposes PBiLoss, a novel regularization-based loss function designed to explicitly counteract popularity bias in graph-based recommenders. [1] finds that current solutions to popularity bias, such as pre-processing, in-processing, and post-processing techniques, have limitations and may distort data distributions or complicate optimization. [5] introduces two sampling strategies, Popular Positive (PopPos) and Popular Negative (PopNeg), to distinguish popular items, making PBiLoss flexible and adaptive. PBiLoss augments traditional training objectives by penalizing the model's inclination toward popular items, thereby encouraging the recommendation of less popular but potentially more personalized content. [5] suggests that PBiLoss is model-agnostic and can be seamlessly integrated into state-of-the-art graph-based frameworks like LightGCN.",
+        "cited": [
+          "2512.20896#0",
+          "2507.19067#0"
+        ],
+        "top5": [
+          "2512.20896#0",
+          "2506.00048#0",
+          "2505.14241#0",
+          "2503.14213#0",
+          "2507.19067#0"
+        ],
+        "best_dense": 0.869,
+        "calls": 2
+      },
+      "cited_jaccard": 0.67,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q11",
+      "a": {
+        "query": "Memory layer for AI agents built on a time-aware knowledge graph, compared with MemGPT",
+        "status": "answered",
+        "answer": "[1] [3] Zep and LiCoMemory are memory layer architectures for AI agents built on time-aware knowledge graphs. While Zep outperforms MemGPT in the DMR benchmark, LiCoMemory introduces a hierarchical graph structure with temporal and hierarchy-aware search, aiming for better efficiency and adaptability in long-term reasoning tasks. LiCoMemory's CogniGraph layer supports richer and more dynamic semantic and temporal representations, potentially offering advantages in complex, long-term interactions.",
+        "cited": [
+          "2501.13956#0",
+          "2511.01448#0"
+        ],
+        "top5": [
+          "2501.13956#0",
+          "2512.12818#0",
+          "2511.01448#0",
+          "2506.17001#0",
+          "2511.06179#0"
+        ],
+        "best_dense": 0.868,
+        "calls": 1
+      },
+      "b": {
+        "query": "Memory layer for AI agents built on a time-aware knowledge graph, compared with MemGPT",
+        "status": "answered",
+        "answer": "MemGPT is a state-of-the-art system for agent memory, outperforming the current state-of-the-art system, MemGPT, in the Deep Memory Retrieval (DMR) benchmark. Zep, a temporal knowledge graph architecture for agent memory, introduced in [5], outperforms MemGPT in the DMR benchmark, demonstrating superior performance (94.8% vs 93.4%). Zep's temporal-aware knowledge graph engine, Graphiti, dynamically synthesizes both unstructured conversational data and structured business data, maintaining historical relationships. In the more comprehensive LongMemEval benchmark, Zep achieves substantial results with accuracy improvements of up to 18.5% compared to baseline implementations, while reducing response latency by 90%. These results indicate that Zep's memory layer for AI agents is more effective in dynamic knowledge integration from diverse sources compared to MemGPT. [1] [5]",
+        "cited": [
+          "2501.13956#0",
+          "2511.06179#0"
+        ],
+        "top5": [
+          "2511.06179#0",
+          "2506.17001#0",
+          "2511.01448#0",
+          "2512.12818#0",
+          "2501.13956#0"
+        ],
+        "best_dense": 0.868,
+        "calls": 1
+      },
+      "cited_jaccard": 0.33,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q12",
+      "a": {
+        "query": "Do embedding models miss relevant information that appears at the end of a passage?",
+        "status": "answered",
+        "answer": "[1] [3] The corpus does not contain enough information to directly answer whether embedding models miss relevant information that appears at the end of a passage. [1] discusses the overemphasis on content at the beginning of passages, while [3] introduces a study on position bias, but neither explicitly addresses the issue of missing information at the end of passages.",
+        "cited": [
+          "2509.07485#0",
+          "2505.13950#0"
+        ],
+        "top5": [
+          "2509.07485#0",
+          "2505.24782#0",
+          "2505.13950#0",
+          "2508.21038#0",
+          "2512.14313#0"
+        ],
+        "best_dense": 0.819,
+        "calls": 1
+      },
+      "b": {
+        "query": "Do embedding models miss relevant information that appears at the end of a passage?",
+        "status": "answered",
+        "answer": "[1] [3] [4] These sources indicate that embedding models can miss relevant information that appears later in a passage. [1] discusses the issue of distractors and positional bias, suggesting that relevant information at the end of a passage can be overlooked. [3] specifically addresses position bias, showing that models tend to overemphasize content at the beginning of passages, neglecting semantically relevant information that appears later. [4] introduces a benchmark that evaluates retrieval models on their ability to leverage document-wide context, demonstrating that state-of-the-art embedding models struggle in scenarios requiring context, indicating they miss relevant information that appears later.",
+        "cited": [
+          "2512.14313#0",
+          "2505.13950#0",
+          "2505.24782#0"
+        ],
+        "top5": [
+          "2512.14313#0",
+          "2508.21038#0",
+          "2505.13950#0",
+          "2505.24782#0",
+          "2509.07485#0"
+        ],
+        "best_dense": 0.819,
+        "calls": 1
+      },
+      "cited_jaccard": 0.25,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q14",
+      "a": {
+        "query": "Generating personalized playlists from a text prompt at a music streaming service",
+        "status": "answered",
+        "answer": "[1] [2] Text2Playlist and Text2Tracks are systems that generate personalized playlists from text prompts. Text2Playlist uses generative AI, music information retrieval, and recommendation systems to create personalized playlists. Text2Tracks, another system, addresses the limitations of existing methods by learning a mapping from a user's music recommendation prompt to the relevant track IDs directly, using generative retrieval. Both systems demonstrate the feasibility and effectiveness of generating playlists from textual inputs.",
+        "cited": [
+          "2501.05894#0",
+          "2503.24193#1"
+        ],
+        "top5": [
+          "2501.05894#0",
+          "2503.24193#1",
+          "2503.24193#0",
+          "2502.13713#0",
+          "2509.11824#0"
+        ],
+        "best_dense": 0.869,
+        "calls": 1
+      },
+      "b": {
+        "query": "Generating personalized playlists from a text prompt at a music streaming service",
+        "status": "answered",
+        "answer": "[1] [3] [4] [5] The corpus contains multiple papers discussing the generation of personalized playlists from text prompts. [1] Analyzes AI-generated music from text prompts, [3] and [4] introduce Text2Tracks, a model for generating track IDs from prompts, and [5] presents Text2Playlist, a tool for generating personalized playlists directly from text inputs at a music streaming service.",
+        "cited": [
+          "2509.11824#0",
+          "2503.24193#0",
+          "2503.24193#1",
+          "2501.05894#0"
+        ],
+        "top5": [
+          "2509.11824#0",
+          "2502.13713#0",
+          "2503.24193#0",
+          "2503.24193#1",
+          "2501.05894#0"
+        ],
+        "best_dense": 0.869,
+        "calls": 1
+      },
+      "cited_jaccard": 0.5,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q19",
+      "a": {
+        "query": "How much does jointly encoding user history and dialog context improve Hit@1 on Yelp conversations?",
+        "status": "answered",
+        "answer": "[1] Jointly encoding user history and dialog context achieves a 10.9% improvement in Hit@1 on Yelp over the strongest baseline.",
+        "cited": [
+          "2506.17285#1"
+        ],
+        "top5": [
+          "2506.17285#1",
+          "2509.19700#0",
+          "2509.19742#0",
+          "2502.19178#0",
+          "2506.17285#0"
+        ],
+        "best_dense": 0.811,
+        "calls": 1
+      },
+      "b": {
+        "query": "How much does jointly encoding user history and dialog context improve Hit@1 on Yelp conversations?",
+        "status": "answered",
+        "answer": "[5] A cross-attention transformer model achieves a 10.9% improvement in Hit@1 on Yelp over the strongest baseline using either user history or dialog context alone.",
+        "cited": [
+          "2506.17285#1"
+        ],
+        "top5": [
+          "2506.17285#0",
+          "2502.19178#0",
+          "2509.19742#0",
+          "2509.19700#0",
+          "2506.17285#1"
+        ],
+        "best_dense": 0.811,
+        "calls": 1
+      },
+      "cited_jaccard": 1.0,
+      "relevant_cited": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "q20",
+      "a": {
+        "query": "Does combining BM25 and dense retrieval with reciprocal rank fusion reduce LLM hallucinations?",
+        "status": "answered",
+        "answer": "[1] Combining BM25 (sparse retrieval) and dense retrieval with reciprocal rank fusion (RRF) reduces LLM hallucinations, as the hybrid retriever achieves better relevance scores compared to both sparse and dense retrievers. [1]",
+        "cited": [
+          "2504.05324#0"
+        ],
+        "top5": [
+          "2504.05324#0",
+          "2504.08758#0",
+          "2506.22141#0",
+          "2503.01670#0",
+          "2507.03761#0"
+        ],
+        "best_dense": 0.846,
+        "calls": 1
+      },
+      "b": {
+        "query": "Does combining BM25 and dense retrieval with reciprocal rank fusion reduce LLM hallucinations?",
+        "status": "answered",
+        "answer": "[1] [4] Combining BM25 (a sparse retrieval method) with dense retrieval (using dense text and label embeddings) and applying Reciprocal Rank Fusion (RRF) can reduce LLM hallucinations. [4] demonstrates that the hybrid retrieval module, which incorporates query expansion and combines the results of sparse and dense retrievers through a dynamically weighted RRF score, achieves better relevance scores compared to both sparse and dense retrievers. This suggests that such a fusion approach can mitigate hallucinations in LLMs.",
+        "cited": [
+          "2507.03761#0",
+          "2504.08758#0"
+        ],
+        "top5": [
+          "2507.03761#0",
+          "2503.01670#0",
+          "2506.22141#0",
+          "2504.08758#0",
+          "2504.05324#0"
+        ],
+        "best_dense": 0.846,
+        "calls": 1
+      },
+      "cited_jaccard": 0.0,
+      "relevant_cited": [
+        true,
+        false
+      ]
+    }
+  ]
+}
